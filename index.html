@@ -924,10 +924,10 @@
       { from: /\bTRASEIRO\b/g, to: 'TRAS.' },
       { from: /\bTRASEIRA\b/g, to: 'TRAS.' },
       { from: /\bINFILTRAÇÃO\b/g, to: 'INFILT.' },
+      { from: /\bTRAS\./g, to: 'TRAS.' },
+      { from: /\bINFILTRAÇÃO\b/g, to: 'INFILTRAÇÃO' },
       { from: /\bRECUPERADO\b/g, to: 'RECUP.' },
       { from: /\bRECUPERADA\b/g, to: 'RECUP.' },
-      { from: /\bAMARELADO\b/g, to: 'AMAREL.' },
-      { from: /\bAMARELADA\b/g, to: 'AMAREL.' },
       { from: /\bARRANHADO\b/g, to: 'ARRANH.' },
       { from: /\bARRANHADA\b/g, to: 'ARRANH.' },
       { from: /\bARRANHADOS\b/g, to: 'ARRANH.' },
@@ -970,7 +970,7 @@
 
         // Lataria Frente
         CAPO: { label: 'CAPÔ', tab: 'FRENTE', group: 'LATARIA', options: ['AMASSADO', 'ARRANHADO', 'PINTURA QUEIMADA'] },
-        PCHOQUE_DIANT: { label: 'PARA-CHOQUE DIANTEIRO', tab: 'FRENTE', group: 'LATARIA', options: ['AMASSADO', 'ARRANHADO', 'PINTURA QUEIMADA'] },
+        PCHOQUE_DIANT: { label: 'PARA-CHOQUE DIANTEIRO', tab: 'FRENTE', group: 'LATARIA', options: ['AMASSADO', 'ARRANHADO', 'DESALINHADO', 'PINTURA QUEIMADA'] },
 
         // Lateral Motorista
         CAPA_RET_MOT: { label: 'CAPA DO RETROVISOR LADO MOTORISTA', uiLabel: 'CAPA DO RETROVISOR', tab: 'LAT_MOT', group: 'PEQ_REPARO', options: ['ARRANHADO', 'QUEBRADO', 'AUSENTE'] },
@@ -987,7 +987,7 @@
         REFL_MOT: { label: 'REFLEXIVO LADO MOTORISTA', tab: 'TRASEIRA', group: 'PEQ_REPARO', options: ['TRINCADO', 'QUEBRADO', 'ARRANHADO', 'AMARELADO', 'INFILTRAÇÃO'] },
         REFL_PAS: { label: 'REFLEXIVO LADO PASSAGEIRO', tab: 'TRASEIRA', group: 'PEQ_REPARO', options: ['TRINCADO', 'QUEBRADO', 'ARRANHADO', 'AMARELADO', 'INFILTRAÇÃO'] },
         TAMPA_TRAS: { label: 'TAMPA TRASEIRA', tab: 'TRASEIRA', group: 'LATARIA', options: ['AMASSADO', 'ARRANHADO', 'PINTURA QUEIMADA'] },
-        PCHOQUE_TRAS: { label: 'PARA-CHOQUE TRASEIRO', tab: 'TRASEIRA', group: 'LATARIA', options: ['AMASSADO', 'ARRANHADO', 'PINTURA QUEIMADA'] },
+        PCHOQUE_TRAS: { label: 'PARA-CHOQUE TRASEIRO', tab: 'TRASEIRA', group: 'LATARIA', options: ['AMASSADO', 'ARRANHADO', 'DESALINHADO', 'PINTURA QUEIMADA'] },
 
         // Lateral Passageiro
         CAPA_RET_PAS: { label: 'CAPA DO RETROVISOR LADO PASSAGEIRO', uiLabel: 'CAPA DO RETROVISOR', tab: 'LAT_PAS', group: 'PEQ_REPARO', options: ['ARRANHADO', 'QUEBRADO', 'AUSENTE'] },
@@ -1042,7 +1042,7 @@
       panelLights: ['INJEÇÃO', 'AIRBAG', 'ABS'],
       cabineParts: {
         // 7.1 Parte Dianteira
-        CAB_PCHOQUE_DIANT: { label: 'PARA-CHOQUE DIANTEIRO', region: 'PARTE DIANTEIRA', group: 'CAB_LATARIA', options: ['AMASSADO', 'ARRANHADO', 'QUEBRADO', 'TRINCADO', 'PINTURA QUEIMADA'] },
+        CAB_PCHOQUE_DIANT: { label: 'PARA-CHOQUE DIANTEIRO', region: 'PARTE DIANTEIRA', group: 'CAB_LATARIA', options: ['AMASSADO', 'ARRANHADO', 'DESALINHADO', 'QUEBRADO', 'TRINCADO', 'PINTURA QUEIMADA'] },
         CAB_GRADE_FRONT: { label: 'GRADE FRONTAL', region: 'PARTE DIANTEIRA', group: 'CAB_LATARIA', options: ['QUEBRADO', 'TRINCADO', 'AUSENTE'] },
         CAB_PLAMA_DIANT_MOT: { label: 'PARA-LAMA DIANTEIRO LADO MOTORISTA', region: 'PARTE DIANTEIRA', group: 'CAB_LATARIA', options: ['AMASSADO', 'ARRANHADO', 'QUEBRADO', 'PINTURA QUEIMADA'] },
         CAB_PLAMA_DIANT_PAS: { label: 'PARA-LAMA DIANTEIRO LADO PASSAGEIRO', region: 'PARTE DIANTEIRA', group: 'CAB_LATARIA', options: ['AMASSADO', 'ARRANHADO', 'QUEBRADO', 'PINTURA QUEIMADA'] },
@@ -1313,6 +1313,7 @@
       const map = {
         'AMASSADO': isFeminine ? 'AMASSADAS' : 'AMASSADOS',
         'ARRANHADO': isFeminine ? 'ARRANHADAS' : 'ARRANHADOS',
+        'DESALINHADO': isFeminine ? 'DESALINHADAS' : 'DESALINHADOS',
         'QUEBRADO': isFeminine ? 'QUEBRADAS' : 'QUEBRADOS',
         'TRINCADO': isFeminine ? 'TRINCADAS' : 'TRINCADOS',
         'RECUPERADO': isFeminine ? 'RECUPERADAS' : 'RECUPERADOS',
@@ -1341,9 +1342,9 @@
     }
 
     // Processa pares bilaterais (motorista / passageiro ou esquerdo / direito)
-    function processBilateralPair(selections, keyA, keyB, dualLabel, isFeminine, labelA, labelB) {
-      const selA = selections[keyA] || [];
-      const selB = selections[keyB] || [];
+    function processBilateralPair(selections, keyA, keyB, dualLabel, isFeminine, labelA, labelB, filterFn = null) {
+      const selA = (selections[keyA] || []).filter(d => !filterFn || filterFn(d));
+      const selB = (selections[keyB] || []).filter(d => !filterFn || filterFn(d));
       const common = selA.filter(d => selB.includes(d));
       const onlyA = selA.filter(d => !common.includes(d));
       const onlyB = selB.filter(d => !common.includes(d));
@@ -1409,30 +1410,44 @@
       const sel = state.selections;
       const segments = [];
       let hasAnyDamage = false;
+      const isExcludedFromPeqReparo = d => d === 'AMARELADO' || d === 'INFILTRAÇÃO';
+      const isPeqReparo = d => !isExcludedFromPeqReparo(d);
 
       // 1. Luzes do painel
       if (state.panelLights.length > 0) {
         segments.push(`LUZES DO PAINEL ACESAS: ${formatListWithE(state.panelLights)}.`);
       }
 
-      // 2. Pequenos Reparos Consolidados
+      // 2. Pequenos Reparos Consolidados (excluindo AMARELADO e INFILTRAÇÃO)
       const peqReparos = [];
-      peqReparos.push(...processBilateralPair(sel, 'FAROL_MOT', 'FAROL_PAS', 'FARÓIS AMBOS OS LADOS', false, 'FAROL LADO MOTORISTA', 'FAROL LADO PASSAGEIRO'));
-      peqReparos.push(...processBilateralPair(sel, 'MILHA_MOT', 'MILHA_PAS', 'MILHAS AMBOS OS LADOS', true, 'MILHA LADO MOTORISTA', 'MILHA LADO PASSAGEIRO'));
+      peqReparos.push(...processBilateralPair(sel, 'FAROL_MOT', 'FAROL_PAS', 'FARÓIS AMBOS OS LADOS', false, 'FAROL LADO MOTORISTA', 'FAROL LADO PASSAGEIRO', isPeqReparo));
+      peqReparos.push(...processBilateralPair(sel, 'MILHA_MOT', 'MILHA_PAS', 'MILHAS AMBOS OS LADOS', true, 'MILHA LADO MOTORISTA', 'MILHA LADO PASSAGEIRO', isPeqReparo));
 
       (sel.PARABRISA || []).forEach(d => {
         peqReparos.push(`PARABRISA ${singularDamageText(d)}`);
       });
 
-      peqReparos.push(...processBilateralPair(sel, 'CAPA_RET_MOT', 'CAPA_RET_PAS', 'CAPAS RETROVISORES AMBOS OS LADOS', true, 'CAPA DO RETROVISOR LADO MOTORISTA', 'CAPA DO RETROVISOR LADO PASSAGEIRO'));
-      peqReparos.push(...processBilateralPair(sel, 'ESP_RET_MOT', 'ESP_RET_PAS', 'ESPELHOS RETROVISORES AMBOS OS LADOS', false, 'ESPELHO DO RETROVISOR LADO MOTORISTA', 'ESPELHO DO RETROVISOR LADO PASSAGEIRO'));
-      peqReparos.push(...processBilateralPair(sel, 'LANT_MOT', 'LANT_PAS', 'LANTERNAS AMBOS OS LADOS', true, 'LANTERNA LADO MOTORISTA', 'LANTERNA LADO PASSAGEIRO'));
-      peqReparos.push(...processBilateralPair(sel, 'REFL_MOT', 'REFL_PAS', 'REFLEXIVOS AMBOS OS LADOS', false, 'REFLEXIVO LADO MOTORISTA', 'REFLEXIVO LADO PASSAGEIRO'));
+      peqReparos.push(...processBilateralPair(sel, 'CAPA_RET_MOT', 'CAPA_RET_PAS', 'CAPAS RETROVISORES AMBOS OS LADOS', true, 'CAPA DO RETROVISOR LADO MOTORISTA', 'CAPA DO RETROVISOR LADO PASSAGEIRO', isPeqReparo));
+      peqReparos.push(...processBilateralPair(sel, 'ESP_RET_MOT', 'ESP_RET_PAS', 'ESPELHOS RETROVISORES AMBOS OS LADOS', false, 'ESPELHO DO RETROVISOR LADO MOTORISTA', 'ESPELHO DO RETROVISOR LADO PASSAGEIRO', isPeqReparo));
+      peqReparos.push(...processBilateralPair(sel, 'LANT_MOT', 'LANT_PAS', 'LANTERNAS AMBOS OS LADOS', true, 'LANTERNA LADO MOTORISTA', 'LANTERNA LADO PASSAGEIRO', isPeqReparo));
+      peqReparos.push(...processBilateralPair(sel, 'REFL_MOT', 'REFL_PAS', 'REFLEXIVOS AMBOS OS LADOS', false, 'REFLEXIVO LADO MOTORISTA', 'REFLEXIVO LADO PASSAGEIRO', isPeqReparo));
 
       if (peqReparos.length > 0) {
         hasAnyDamage = true;
         segments.push(`SEM DIREITO A PEQUENOS REPAROS: ${peqReparos.join('; ')}.`);
       }
+
+      // 2b. Ocorrências de AMARELADO e INFILTRAÇÃO fora de Pequenos Reparos
+      const extraOptics = [];
+      extraOptics.push(...processBilateralPair(sel, 'FAROL_MOT', 'FAROL_PAS', 'FARÓIS AMBOS OS LADOS', false, 'FAROL LADO MOTORISTA', 'FAROL LADO PASSAGEIRO', isExcludedFromPeqReparo));
+      extraOptics.push(...processBilateralPair(sel, 'MILHA_MOT', 'MILHA_PAS', 'MILHAS AMBOS OS LADOS', true, 'MILHA LADO MOTORISTA', 'MILHA LADO PASSAGEIRO', isExcludedFromPeqReparo));
+      extraOptics.push(...processBilateralPair(sel, 'LANT_MOT', 'LANT_PAS', 'LANTERNAS AMBOS OS LADOS', true, 'LANTERNA LADO MOTORISTA', 'LANTERNA LADO PASSAGEIRO', isExcludedFromPeqReparo));
+      extraOptics.push(...processBilateralPair(sel, 'REFL_MOT', 'REFL_PAS', 'REFLEXIVOS AMBOS OS LADOS', false, 'REFLEXIVO LADO MOTORISTA', 'REFLEXIVO LADO PASSAGEIRO', isExcludedFromPeqReparo));
+
+      extraOptics.forEach(item => {
+        hasAnyDamage = true;
+        segments.push(`${item}.`);
+      });
 
       // 3. Grades (com agrupamento quando avaria igual)
       const gSup = sel.GRADE_SUP || [];
@@ -1473,10 +1488,11 @@
       const damageHeaders = {
         'AMASSADO': 'AMASSADOS',
         'ARRANHADO': 'ARRANHÕES',
+        'DESALINHADO': 'DESALINHADOS',
         'PINTURA QUEIMADA': 'PINTURA QUEIMADA'
       };
 
-      ['AMASSADO', 'ARRANHADO', 'PINTURA QUEIMADA'].forEach(dmg => {
+      ['AMASSADO', 'ARRANHADO', 'DESALINHADO', 'PINTURA QUEIMADA'].forEach(dmg => {
         const items = groupedLataria[dmg];
         if (items && items.length > 0) {
           hasAnyDamage = true;
@@ -1492,22 +1508,32 @@
       const sel = state.selections;
       const segments = [];
       let hasAnyDamage = false;
+      const isExcludedFromPeqReparo = d => d === 'AMARELADO' || d === 'INFILTRAÇÃO';
+      const isPeqReparo = d => !isExcludedFromPeqReparo(d);
 
       if (state.panelLights.length > 0) {
         segments.push(`LUZES DO PAINEL ACESAS: ${formatListWithE(state.panelLights)}.`);
       }
 
       const peqReparos = [];
-      (sel.FAROL_PRINC || []).forEach(d => peqReparos.push(`FAROL PRINCIPAL ${singularDamageText(d)}`));
-      peqReparos.push(...processBilateralPair(sel, 'SETA_DIANT_ESQ', 'SETA_DIANT_DIR', 'SETAS DIANTEIRAS AMBOS OS LADOS', true, 'SETA LADO ESQUERDO', 'SETA LADO DIREITO'));
-      peqReparos.push(...processBilateralPair(sel, 'RETROV_ESQ', 'RETROV_DIR', 'RETROVISORES AMBOS OS LADOS', false, 'RETROVISOR LADO ESQUERDO', 'RETROVISOR LADO DIREITO'));
-      (sel.LANT_TRAS || []).forEach(d => peqReparos.push(`LANTERNA TRASEIRA ${singularDamageText(d)}`));
-      peqReparos.push(...processBilateralPair(sel, 'SETA_TRAS_ESQ', 'SETA_TRAS_DIR', 'SETAS TRASEIRAS AMBOS OS LADOS', true, 'SETA TRASEIRA LADO ESQUERDO', 'SETA TRASEIRA LADO DIREITO'));
+      (sel.FAROL_PRINC || []).filter(isPeqReparo).forEach(d => peqReparos.push(`FAROL PRINCIPAL ${singularDamageText(d)}`));
+      peqReparos.push(...processBilateralPair(sel, 'SETA_DIANT_ESQ', 'SETA_DIANT_DIR', 'SETAS DIANTEIRAS AMBOS OS LADOS', true, 'SETA LADO ESQUERDO', 'SETA LADO DIREITO', isPeqReparo));
+      peqReparos.push(...processBilateralPair(sel, 'RETROV_ESQ', 'RETROV_DIR', 'RETROVISORES AMBOS OS LADOS', false, 'RETROVISOR LADO ESQUERDO', 'RETROVISOR LADO DIREITO', isPeqReparo));
+      (sel.LANT_TRAS || []).filter(isPeqReparo).forEach(d => peqReparos.push(`LANTERNA TRASEIRA ${singularDamageText(d)}`));
+      peqReparos.push(...processBilateralPair(sel, 'SETA_TRAS_ESQ', 'SETA_TRAS_DIR', 'SETAS TRASEIRAS AMBOS OS LADOS', true, 'SETA TRASEIRA LADO ESQUERDO', 'SETA TRASEIRA LADO DIREITO', isPeqReparo));
 
       if (peqReparos.length > 0) {
         hasAnyDamage = true;
         segments.push(`SEM DIREITO A PEQUENOS REPAROS: ${peqReparos.join('; ')}.`);
       }
+
+      const extraOptics = [];
+      (sel.FAROL_PRINC || []).filter(isExcludedFromPeqReparo).forEach(d => extraOptics.push(`FAROL PRINCIPAL ${singularDamageText(d)}`));
+      (sel.LANT_TRAS || []).filter(isExcludedFromPeqReparo).forEach(d => extraOptics.push(`LANTERNA TRASEIRA ${singularDamageText(d)}`));
+      extraOptics.forEach(item => {
+        hasAnyDamage = true;
+        segments.push(`${item}.`);
+      });
 
       const latariaParts = {};
       Object.entries(MOTOS_CONFIG.parts).forEach(([k, v]) => {
@@ -1539,25 +1565,38 @@
       const sel = state.selections;
       const segments = [];
       let hasAnyDamage = false;
+      const isExcludedFromPeqReparo = d => d === 'AMARELADO' || d === 'INFILTRAÇÃO';
+      const isPeqReparo = d => !isExcludedFromPeqReparo(d);
 
       // 1. Luzes do painel
       if (state.panelLights.length > 0) {
         segments.push(`LUZES DO PAINEL ACESAS: ${formatListWithE(state.panelLights)}.`);
       }
 
-      // 2. Pequenos Reparos Globais (Faróis, Milhas, Para-brisa, Retrovisores Cabine, Lanternas)
+      // 2. Pequenos Reparos Globais (Faróis, Milhas, Para-brisa, Retrovisores Cabine, Lanternas - excluindo AMARELADO e INFILTRAÇÃO)
       const peqReparos = [];
-      peqReparos.push(...processBilateralPair(sel, 'CAB_FAROL_MOT', 'CAB_FAROL_PAS', 'FARÓIS AMBOS OS LADOS', false, 'FAROL LADO MOTORISTA', 'FAROL LADO PASSAGEIRO'));
-      peqReparos.push(...processBilateralPair(sel, 'CAB_MILHA_MOT', 'CAB_MILHA_PAS', 'MILHAS AMBOS OS LADOS', true, 'FAROL DE MILHA LADO MOTORISTA', 'FAROL DE MILHA LADO PASSAGEIRO'));
+      peqReparos.push(...processBilateralPair(sel, 'CAB_FAROL_MOT', 'CAB_FAROL_PAS', 'FARÓIS AMBOS OS LADOS', false, 'FAROL LADO MOTORISTA', 'FAROL LADO PASSAGEIRO', isPeqReparo));
+      peqReparos.push(...processBilateralPair(sel, 'CAB_MILHA_MOT', 'CAB_MILHA_PAS', 'MILHAS AMBOS OS LADOS', true, 'FAROL DE MILHA LADO MOTORISTA', 'FAROL DE MILHA LADO PASSAGEIRO', isPeqReparo));
       (sel.CAB_PARABRISA || []).forEach(d => peqReparos.push(`PARA-BRISA ${singularDamageText(d)}`));
-      peqReparos.push(...processBilateralPair(sel, 'CAB_CAPA_RET_MOT', 'CAB_CAPA_RET_PAS', 'CAPAS RETROVISORES AMBOS OS LADOS', true, 'CAPA DO RETROVISOR LADO MOTORISTA', 'CAPA DO RETROVISOR LADO PASSAGEIRO'));
-      peqReparos.push(...processBilateralPair(sel, 'CAB_ESP_RET_MOT', 'CAB_ESP_RET_PAS', 'ESPELHOS RETROVISORES AMBOS OS LADOS', false, 'ESPELHO DO RETROVISOR LADO MOTORISTA', 'ESPELHO DO RETROVISOR LADO PASSAGEIRO'));
-      peqReparos.push(...processBilateralPair(sel, 'CAB_LANT_MOT', 'CAB_LANT_PAS', 'LANTERNAS AMBOS OS LADOS', true, 'LANTERNA LADO MOTORISTA', 'LANTERNA LADO PASSAGEIRO'));
+      peqReparos.push(...processBilateralPair(sel, 'CAB_CAPA_RET_MOT', 'CAB_CAPA_RET_PAS', 'CAPAS RETROVISORES AMBOS OS LADOS', true, 'CAPA DO RETROVISOR LADO MOTORISTA', 'CAPA DO RETROVISOR LADO PASSAGEIRO', isPeqReparo));
+      peqReparos.push(...processBilateralPair(sel, 'CAB_ESP_RET_MOT', 'CAB_ESP_RET_PAS', 'ESPELHOS RETROVISORES AMBOS OS LADOS', false, 'ESPELHO DO RETROVISOR LADO MOTORISTA', 'ESPELHO DO RETROVISOR LADO PASSAGEIRO', isPeqReparo));
+      peqReparos.push(...processBilateralPair(sel, 'CAB_LANT_MOT', 'CAB_LANT_PAS', 'LANTERNAS AMBOS OS LADOS', true, 'LANTERNA LADO MOTORISTA', 'LANTERNA LADO PASSAGEIRO', isPeqReparo));
 
       if (peqReparos.length > 0) {
         hasAnyDamage = true;
         segments.push(`SEM DIREITO A PEQUENOS REPAROS: ${peqReparos.join('; ')}.`);
       }
+
+      // 2b. Ocorrências de AMARELADO e INFILTRAÇÃO fora de Pequenos Reparos
+      const extraOptics = [];
+      extraOptics.push(...processBilateralPair(sel, 'CAB_FAROL_MOT', 'CAB_FAROL_PAS', 'FARÓIS AMBOS OS LADOS', false, 'FAROL LADO MOTORISTA', 'FAROL LADO PASSAGEIRO', isExcludedFromPeqReparo));
+      extraOptics.push(...processBilateralPair(sel, 'CAB_MILHA_MOT', 'CAB_MILHA_PAS', 'MILHAS AMBOS OS LADOS', true, 'FAROL DE MILHA LADO MOTORISTA', 'FAROL DE MILHA LADO PASSAGEIRO', isExcludedFromPeqReparo));
+      extraOptics.push(...processBilateralPair(sel, 'CAB_LANT_MOT', 'CAB_LANT_PAS', 'LANTERNAS AMBOS OS LADOS', true, 'LANTERNA LADO MOTORISTA', 'LANTERNA LADO PASSAGEIRO', isExcludedFromPeqReparo));
+
+      extraOptics.forEach(item => {
+        hasAnyDamage = true;
+        segments.push(`${item}.`);
+      });
 
       // 3. Avarias na CABINE (separadas do implemento)
       const cabLatariaParts = {};
@@ -1574,6 +1613,7 @@
       const cabHeaders = {
         'AMASSADO': 'AMASSADOS NA CABINE',
         'ARRANHADO': 'ARRANHÕES NA CABINE',
+        'DESALINHADO': 'DESALINHADOS NA CABINE',
         'QUEBRADO': 'QUEBRADOS NA CABINE',
         'TRINCADO': 'TRINCADOS NA CABINE',
         'PINTURA QUEIMADA': 'PINTURA QUEIMADA NA CABINE',
