@@ -1672,7 +1672,15 @@
       }
 
       state.clauses.forEach(cl => {
-        allSegments.push(cl);
+        if (cl === 'PNEUS CARECAS.') {
+          allSegments.push('CONFORME EVIDENCIADO NAS FOTOS, OS PNEUS APRESENTAM DESGASTE EXCESSIVO, ACIMA DO LIMITE LEGAL DE SEGURANÇA. RECOMENDA-SE A SUBSTITUIÇÃO NO PRAZO DE 3 (TRÊS) DIAS ÚTEIS. EVENTUAIS DANOS OU ACIDENTES RELACIONADOS A ESSA IRREGULARIDADE PODERÃO RESULTAR NA NEGATIVA DOS BENEFÍCIOS, CONFORME O REGULAMENTO DA CARSAVE.');
+        } else if (cl === 'VEÍCULO PLOTADO.') {
+          allSegments.push('DEVIDO À PRESENÇA DE PELÍCULA, NÃO FOI POSSÍVEL AVALIAR A PINTURA ORIGINAL, SUA INTEGRIDADE OU A EXISTÊNCIA DE AVARIAS E REPAROS DE FUNILARIA.');
+        } else if (cl === 'VEÍCULO REBAIXADO.') {
+          allSegments.push('VEÍCULO COM SUSPENSÃO REBAIXADA. ASSOCIADO CIENTE DE QUE O REBOQUE PELA ASSISTÊNCIA 24 HORAS PODERÁ SOFRER RECUSA OU ATRASOS DEVIDO ÀS CARACTERÍSTICAS DO VEÍCULO, NÃO SENDO A ASSOCIAÇÃO RESPONSÁVEL POR EVENTUAIS DANOS OU IMPEDIMENTOS DECORRENTES DESSA CONDIÇÃO.');
+        } else {
+          allSegments.push(cl);
+        }
       });
 
       if (state.freeText && state.freeText.trim().length > 0) {
@@ -1821,11 +1829,9 @@
       ];
       const clauseOptions = [
         'PNEUS CARECAS.',
-        'VEÍCULO PLOTADO.'
+        'VEÍCULO PLOTADO.',
+        'VEÍCULO REBAIXADO.'
       ];
-      if (category === 'CARROS') {
-        clauseOptions.push('VEÍCULO REBAIXADO.');
-      }
 
       return `
         <div class="card">
