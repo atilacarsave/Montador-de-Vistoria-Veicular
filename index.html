@@ -1,1650 +1,2172 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Montador de Observações de Vistoria Veicular</title>
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Montador de Observações de Vistoria Veicular</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-main: #171720;
+      --bg-card: #252431;
+      --bg-card-hover: #2E2D3D;
+      --bg-input: #1D1C27;
+      --border-color: #363447;
+      --text-main: #F1EFF7;
+      --text-sec: #A6A4B2;
+      --accent-lilac: #B98AFF;
+      --accent-lilac-hover: #A36DF5;
+      --accent-lilac-bg: rgba(185, 138, 255, 0.14);
+      --alert-yellow: #FFD84D;
+      --alert-yellow-bg: rgba(255, 216, 77, 0.14);
+      --danger: #FF6B6B;
+      --danger-bg: rgba(255, 107, 107, 0.15);
+      --success: #4ADE80;
+      --success-bg: rgba(74, 222, 128, 0.15);
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 7px;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
 
-        body {
-            background-color: #171720;
-            color: #F1EFF7;
-            padding: 20px;
-            padding-bottom: 60px;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
 
-        header {
-            margin-bottom: 20px;
-            border-bottom: 2px solid #252431;
-            padding-bottom: 15px;
-        }
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding-bottom: 44px;
+      line-height: 1.35;
+      overflow-x: hidden;
+    }
 
-        h1 {
-            font-size: 22px;
-            font-weight: 600;
-            color: #F1EFF7;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
+    /* Header */
+    header {
+      background: linear-gradient(180deg, #1E1D29 0%, #171720 100%);
+      border-bottom: 1px solid var(--border-color);
+      padding: 10px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(8px);
+    }
 
-        /* Abas Principais */
-        .main-tabs {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 15px;
-            border-bottom: 1px solid #252431;
-            padding-bottom: 10px;
-        }
+    .header-inner {
+      max-width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
 
-        .main-tab-btn {
-            background-color: #252431;
-            color: #A6A4B2;
-            border: 1px solid transparent;
-            padding: 10px 20px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-weight: 600;
-            font-size: 15px;
-            transition: all 0.2s ease;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
 
-        .main-tab-btn:hover {
-            background-color: #FFD84D;
-            color: #171720;
-        }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--accent-lilac-bg);
+      border: 1px solid var(--accent-lilac);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-lilac);
+      flex-shrink: 0;
+    }
 
-        .main-tab-btn.active {
-            background-color: #B98AFF;
-            color: #171720;
-        }
+    .brand-title h1 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text-main);
+    }
 
-        /* Subabas */
-        .sub-tabs {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 20px;
-        }
+    .brand-title p {
+      font-size: 0.72rem;
+      color: var(--text-sec);
+    }
 
-        .sub-tab-btn {
-            background-color: #252431;
-            color: #A6A4B2;
-            border: 1px solid transparent;
-            padding: 8px 14px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-weight: 500;
-            font-size: 13px;
-            transition: all 0.2s ease;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
+    /* Main Category Tabs */
+    .main-tabs {
+      display: flex;
+      background-color: var(--bg-card);
+      padding: 4px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-color);
+      gap: 5px;
+    }
 
-        .sub-tab-btn:hover {
-            background-color: #FFD84D;
-            color: #171720;
-        }
+    .main-tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-sec);
+      padding: 7px 16px;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      letter-spacing: 0.03em;
+    }
 
-        .sub-tab-btn.active {
-            background-color: #B98AFF;
-            color: #171720;
-        }
+    .main-tab-btn:hover {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.04);
+    }
 
-        /* Work Area Cards */
-        .card {
-            background-color: #252431;
-            border-radius: 10px;
-            padding: 20px;
-            margin-bottom: 20px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-        }
+    .main-tab-btn.active {
+      background: var(--accent-lilac);
+      color: #14121D;
+      box-shadow: 0 4px 12px rgba(185, 138, 255, 0.35);
+    }
 
-        .card-title {
-            font-size: 16px;
-            font-weight: 600;
-            margin-bottom: 15px;
-            color: #F1EFF7;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            border-bottom: 1px solid #171720;
-            padding-bottom: 8px;
-        }
+    /* Layout Container */
+    .container {
+      max-width: 100%;
+      margin: 12px auto;
+      padding: 0 18px;
+      display: grid;
+      grid-template-columns: 1fr 370px;
+      gap: 16px;
+      align-items: start;
+    }
 
-        /* Tables & Grid Controls */
-        .options-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-            gap: 12px;
-        }
+    @media (max-width: 1024px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+    }
 
-        .checkbox-container {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 10px 14px;
-            background-color: #171720;
-            border-radius: 6px;
-            cursor: pointer;
-            transition: background-color 0.2s ease, color 0.2s ease;
-            user-select: none;
-            font-size: 14px;
-            font-weight: 500;
-        }
+    /* Sub-tabs Navigation */
+    .subtabs-wrapper {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 6px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
 
-        .checkbox-container:hover {
-            background-color: #FFD84D;
-            color: #171720;
-        }
+    .subtab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-sec);
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
 
-        .checkbox-container input[type="checkbox"] {
-            appearance: none;
-            -webkit-appearance: none;
-            width: 18px;
-            height: 18px;
-            border: 2px solid #A6A4B2;
-            border-radius: 4px;
-            outline: none;
-            cursor: pointer;
-            position: relative;
-            background-color: transparent;
-            flex-shrink: 0;
-        }
+    .subtab-btn:hover {
+      background: var(--bg-card-hover);
+      color: var(--text-main);
+    }
 
-        .checkbox-container input[type="checkbox"]:checked {
-            background-color: #B98AFF;
-            border-color: #B98AFF;
-        }
+    .subtab-btn.active {
+      background: var(--accent-lilac-bg);
+      border-color: var(--accent-lilac);
+      color: var(--accent-lilac);
+    }
 
-        .checkbox-container input[type="checkbox"]:checked::after {
-            content: '✓';
-            position: absolute;
-            color: #171720;
-            font-size: 13px;
-            font-weight: bold;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-        }
+    .subtab-badge {
+      background: var(--accent-lilac);
+      color: #171720;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 99px;
+    }
 
-        /* Matrix Tables */
-        .matrix-table-wrapper {
-            overflow-x: auto;
-        }
+    /* Section Cards */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
+    }
 
-        .matrix-table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 13px;
-        }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border-color);
+    }
 
-        .matrix-table th, .matrix-table td {
-            padding: 10px;
-            text-align: center;
-            border: 1px solid #171720;
-        }
+    .card-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent-lilac);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
 
-        .matrix-table th {
-            background-color: #171720;
-            color: #F1EFF7;
-            font-weight: 600;
-        }
+    .card-subtitle {
+      font-size: 0.72rem;
+      color: var(--text-sec);
+    }
 
-        .matrix-table td.row-header {
-            text-align: left;
-            font-weight: 500;
-            background-color: #1d1c27;
-        }
+    /* Part Blocks & Chips */
+    .parts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 8px;
+    }
 
-        .matrix-table tr:hover td {
-            background-color: rgba(255, 216, 77, 0.1);
-        }
+    .part-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      transition: border-color 0.2s ease;
+    }
 
-        /* Alert Panel */
-        .alert-box {
-            background-color: rgba(255, 216, 77, 0.15);
-            border: 1px solid #FFD84D;
-            border-radius: 8px;
-            padding: 12px 16px;
-            margin-bottom: 15px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            color: #FFD84D;
-            font-size: 14px;
-            font-weight: 600;
-        }
+    .part-box.has-selection {
+      border-color: var(--accent-lilac);
+      background: linear-gradient(180deg, rgba(185, 138, 255, 0.06) 0%, var(--bg-input) 100%);
+    }
 
-        .alert-box select {
-            background-color: #171720;
-            color: #F1EFF7;
-            border: 1px solid #FFD84D;
-            padding: 8px 12px;
-            border-radius: 6px;
-            outline: none;
-            font-size: 14px;
-            cursor: pointer;
-        }
+    .part-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
 
-        /* Form Inputs */
-        select, textarea, input[type="text"] {
-            width: 100%;
-            background-color: #171720;
-            color: #F1EFF7;
-            border: 1px solid #363445;
-            padding: 10px;
-            border-radius: 6px;
-            font-size: 14px;
-            outline: none;
-        }
+    .chips-group {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+    }
 
-        select:focus, textarea:focus, input[type="text"]:focus {
-            border-color: #B98AFF;
-        }
+    .chip-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: auto;
+      white-space: nowrap;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-sec);
+      padding: 4px 7px;
+      border-radius: 5px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
 
-        /* Output / Global Field */
-        .global-output-container {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            margin-top: 10px;
-        }
+    .chip-btn:hover {
+      border-color: #54516E;
+      color: var(--text-main);
+    }
 
-        #globalOutput {
-            height: 260px;
-            resize: vertical;
-            font-family: monospace;
-            font-size: 14px;
-            line-height: 1.5;
-            background-color: #171720;
-            border: 1px solid #B98AFF;
-            color: #F1EFF7;
-            padding: 12px;
-            border-radius: 8px;
-            white-space: pre-wrap;
-        }
+    .chip-btn.selected {
+      background: var(--accent-lilac);
+      border-color: var(--accent-lilac);
+      color: #151320;
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(185, 138, 255, 0.3);
+    }
 
-        .action-buttons {
-            display: flex;
-            gap: 10px;
-        }
+    .chip-btn.selected-warning {
+      background: var(--alert-yellow);
+      border-color: var(--alert-yellow);
+      color: #171720;
+      font-weight: 700;
+    }
 
-        .btn {
-            flex: 1;
-            padding: 12px;
-            border-radius: 6px;
-            border: none;
-            cursor: pointer;
-            font-weight: 600;
-            font-size: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            transition: all 0.2s ease;
-        }
+    /* Yellow Alert Banner */
+    .alert-banner {
+      background: var(--alert-yellow-bg);
+      border: 1px solid var(--alert-yellow);
+      border-radius: var(--radius-md);
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      display: none;
+      align-items: flex-start;
+      gap: 8px;
+      color: var(--alert-yellow);
+      animation: fadeIn 0.25s ease;
+    }
 
-        .btn-copy {
-            background-color: #B98AFF;
-            color: #171720;
-        }
+    .alert-banner.visible {
+      display: flex;
+    }
 
-        .btn-copy:hover {
-            background-color: #FFD84D;
-            color: #171720;
-        }
+    .alert-banner-content {
+      flex: 1;
+      font-size: 0.82rem;
+    }
 
-        .btn-clear {
-            background-color: #363445;
-            color: #F1EFF7;
-        }
+    .alert-banner-content strong {
+      display: block;
+      font-size: 0.86rem;
+      margin-bottom: 4px;
+    }
 
-        .btn-clear:hover {
-            background-color: #ff5555;
-            color: #ffffff;
-        }
+    .alert-sync-row {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
 
-        /* Fixed Elements */
-        .fixed-rules-btn {
-            position: fixed;
-            bottom: 15px;
-            left: 15px;
-            background-color: #252431;
-            color: #F1EFF7;
-            border: 1px solid #B98AFF;
-            padding: 8px 16px;
-            border-radius: 20px;
-            cursor: pointer;
-            font-weight: 600;
-            font-size: 13px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.4);
-            z-index: 100;
-            transition: all 0.2s ease;
-        }
+    .alert-sync-row label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
 
-        .fixed-rules-btn:hover {
-            background-color: #FFD84D;
-            color: #171720;
-            border-color: #FFD84D;
-        }
+    /* Form Controls */
+    select, textarea, input[type="text"] {
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      font-size: 0.84rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
 
-        .fixed-version {
-            position: fixed;
-            bottom: 15px;
-            right: 15px;
-            color: #A6A4B2;
-            font-size: 12px;
-            font-family: monospace;
-            z-index: 100;
-            pointer-events: none;
-        }
+    select:focus, textarea:focus, input[type="text"]:focus {
+      border-color: var(--accent-lilac);
+    }
 
-        /* Modal / Pop-up */
-        .modal-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            background-color: rgba(0, 0, 0, 0.75);
-            display: none;
-            justify-content: center;
-            align-items: center;
-            z-index: 1000;
-        }
+    textarea {
+      width: 100%;
+      min-height: 90px;
+      resize: vertical;
+      text-transform: uppercase;
+    }
 
-        .modal-overlay.active {
-            display: flex;
-        }
+    /* Output Sticky Panel */
+    .output-panel {
+      position: sticky;
+      top: 66px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
 
-        .modal-content {
-            background-color: #252431;
-            border-radius: 12px;
-            width: 90%;
-            max-width: 600px;
-            max-height: 85vh;
-            overflow-y: auto;
-            border: 1px solid #B98AFF;
-            padding: 24px;
-            box-shadow: 0 8px 24px rgba(0,0,0,0.6);
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
+    .output-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
 
-        .modal-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid #171720;
-            padding-bottom: 12px;
-        }
+    .output-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: 0.03em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
 
-        .modal-title {
-            font-size: 18px;
-            font-weight: 600;
-            color: #F1EFF7;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
+    .output-box {
+      background: #12121A;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      min-height: 150px;
+      max-height: calc(100vh - 230px);
+      overflow-y: auto;
+      font-size: 0.82rem;
+      line-height: 1.48;
+      color: var(--text-main);
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin-bottom: 10px;
+      user-select: all;
+    }
 
-        .modal-close {
-            background: none;
-            border: none;
-            color: #A6A4B2;
-            font-size: 20px;
-            cursor: pointer;
-            padding: 4px 8px;
-            border-radius: 4px;
-        }
+    .output-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
 
-        .modal-close:hover {
-            color: #FFD84D;
-        }
+    .btn-primary {
+      background: var(--accent-lilac);
+      color: #14121D;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 9px 14px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
 
-        .rules-table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 13px;
-        }
+    .btn-primary:hover {
+      background: var(--accent-lilac-hover);
+      transform: translateY(-1px);
+    }
 
-        .rules-table th, .rules-table td {
-            padding: 10px;
-            border: 1px solid #171720;
-            text-align: left;
-        }
+    .btn-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid rgba(255, 107, 107, 0.35);
+      border-radius: var(--radius-sm);
+      padding: 9px 14px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
 
-        .rules-table th {
-            background-color: #171720;
-            color: #B98AFF;
-        }
+    .btn-danger:hover {
+      background: var(--danger);
+      color: #171720;
+    }
 
-        /* Toast notification */
-        .toast {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            background-color: #B98AFF;
-            color: #171720;
-            padding: 12px 20px;
-            border-radius: 8px;
-            font-weight: 600;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-            display: none;
-            z-index: 2000;
-        }
+    .btn-secondary {
+      background: var(--bg-input);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 10px 16px;
+      font-weight: 600;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
 
-        .toast.show {
-            display: block;
-            animation: fadeInOut 2.5s forwards;
-        }
+    .btn-secondary:hover {
+      border-color: var(--accent-lilac);
+      color: var(--accent-lilac);
+    }
 
-        @keyframes fadeInOut {
-            0% { opacity: 0; transform: translateY(-10px); }
-            15% { opacity: 1; transform: translateY(0); }
-            85% { opacity: 1; transform: translateY(0); }
-            100% { opacity: 0; transform: translateY(-10px); }
-        }
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      top: 84px;
+      right: 20px;
+      background: #1E2923;
+      border: 1px solid var(--success);
+      color: var(--success);
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      font-size: 0.85rem;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      transform: translateY(-10px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
 
-        .hidden {
-            display: none !important;
-        }
-    </style>
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Fixed Bottom Elements */
+    .floating-rules-btn {
+      position: fixed;
+      bottom: 10px;
+      left: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--accent-lilac);
+      color: var(--accent-lilac);
+      padding: 6px 12px;
+      border-radius: 99px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      z-index: 50;
+      transition: all 0.2s ease;
+    }
+
+    .floating-rules-btn:hover {
+      background: var(--accent-lilac);
+      color: #171720;
+    }
+
+    .watermark {
+      position: fixed;
+      bottom: 10px;
+      right: 14px;
+      background: rgba(37, 36, 49, 0.85);
+      border: 1px solid var(--border-color);
+      color: var(--text-sec);
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      z-index: 45;
+      backdrop-filter: blur(4px);
+    }
+
+    /* Modals */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 10, 15, 0.78);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 90;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      max-width: 680px;
+      width: 100%;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      animation: fadeIn 0.2s ease;
+    }
+
+    .modal-card.modal-sm {
+      max-width: 420px;
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-header h2 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--accent-lilac);
+    }
+
+    .modal-close {
+      background: transparent;
+      border: none;
+      color: var(--text-sec);
+      font-size: 1.3rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .modal-close:hover {
+      color: var(--text-main);
+    }
+
+    .modal-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      font-size: 0.85rem;
+      color: var(--text-sec);
+    }
+
+    .modal-body h3 {
+      color: var(--text-main);
+      font-size: 0.9rem;
+      margin: 14px 0 6px;
+    }
+
+    .modal-body h3:first-child {
+      margin-top: 0;
+    }
+
+    .modal-body ul {
+      padding-left: 18px;
+      margin-bottom: 10px;
+    }
+
+    .modal-body li {
+      margin-bottom: 5px;
+    }
+
+    .modal-footer {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .dep-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .info-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      padding: 4px 10px;
+      border-radius: 99px;
+      color: var(--text-sec);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.98); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @media (max-width: 640px) {
+      .header-inner {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .main-tabs {
+        justify-content: space-between;
+      }
+      .main-tab-btn {
+        flex: 1;
+        justify-content: center;
+        padding: 10px 8px;
+        font-size: 0.8rem;
+      }
+      .parts-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
 
-    <header>
-        <h1>📋 Montador de Observações de Vistoria Veicular</h1>
-    </header>
-
-    <!-- ABA PRINCIPAL -->
-    <div class="main-tabs">
-        <button class="main-tab-btn active" onclick="switchMainTab('CARROS')">🚗 CARROS</button>
-        <button class="main-tab-btn" onclick="switchMainTab('MOTOS')">🏍️ MOTOS</button>
-        <button class="main-tab-btn" onclick="switchMainTab('CAMINHOES')">🚚 CAMINHÕES</button>
-    </div>
-
-    <!-- SUBABAS -->
-    <div class="sub-tabs" id="subTabsContainer">
-        <button class="sub-tab-btn active" onclick="switchSubTab('LUZES')">💡 LUZES</button>
-        <button class="sub-tab-btn" id="tabBtnFarois" onclick="switchSubTab('FAROIS')">🔦 FARÓIS E PARABRISA</button>
-        <button class="sub-tab-btn" onclick="switchSubTab('RETROVISORES')">🪞 RETROVISORES</button>
-        <button class="sub-tab-btn" onclick="switchSubTab('LATARIA')">🔧 LATARIA</button>
-        <button class="sub-tab-btn" onclick="switchSubTab('LANTERNA')">🔴 LANTERNA</button>
-        <button class="sub-tab-btn" onclick="switchSubTab('OUTROS')">📋 OUTROS</button>
-        <button class="sub-tab-btn" onclick="switchSubTab('DEPRECIAÇÃO')">💰 DEPRECIAÇÃO</button>
-    </div>
-
-    <div style="display:flex; flex-direction:column; gap:20px;">
-        <!-- ÁREA DINÂMICA DE SUBABAS -->
-        <div id="dynamicContent"></div>
-
-        <!-- CAMPO GLOBAL (POSICIONADO ABAIXO DOS MÓDULOS) -->
-        <div class="global-output-container">
-            <!-- ALERTA DUPLICADO SOBRE O CAMPO GLOBAL -->
-            <div id="globalLatariaAlertBox" class="alert-box hidden"></div>
-
-            <div class="card" style="margin-bottom:0; display:flex; flex-direction:column;">
-                <div class="card-title">📝 TEXTO GERADO PARA COPIAR</div>
-                <textarea id="globalOutput" placeholder="As observações selecionadas serão geradas automaticamente aqui..."></textarea>
-                <div class="action-buttons" style="margin-top: 15px;">
-                    <button class="btn btn-copy" onclick="copyToClipboard()">📋 COPIAR TEXTO</button>
-                    <button class="btn btn-clear" onclick="clearGlobalText()">🗑️ LIMPAR</button>
-                </div>
-            </div>
+  <!-- Header Principal -->
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 11l3 3L22 4"></path>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+          </svg>
         </div>
-    </div>
-
-    <!-- ELEMENTOS FIXOS -->
-    <button class="fixed-rules-btn" onclick="openRulesModal()">📖 REGRAS</button>
-    <div class="fixed-version">2.4.2026 by Átila</div>
-
-    <!-- POP-UP MODAL REGRAS -->
-    <div class="modal-overlay" id="rulesModal" onclick="closeRulesModalOutside(event)">
-        <div class="modal-content">
-            <div class="modal-header">
-                <div class="modal-title">📖 REGRAS DO SISTEMA</div>
-                <button class="modal-close" onclick="closeRulesModal()">✖</button>
-            </div>
-            <table class="rules-table">
-                <thead>
-                    <tr>
-                        <th>Tópico</th>
-                        <th>Regra resumida</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>📝 Geração de textos</td>
-                        <td>Textos automáticos em letras maiúsculas, preservando acentos e pontuação.</td>
-                    </tr>
-                    <tr>
-                        <td>📋 Organização</td>
-                        <td>Avarias agrupadas por categoria, peças organizadas por lado e cabeçalho único LIBERADO COM OBS.:</td>
-                    </tr>
-                    <tr>
-                        <td>💰 Depreciação</td>
-                        <td>Aplicar condições e percentuais aprovados; prevalece o menor percentual.</td>
-                    </tr>
-                    <tr>
-                        <td>⚠️ Alerta de avarias</td>
-                        <td>Aviso visual quando houver três ou mais avarias elegíveis.</td>
-                    </tr>
-                    <tr>
-                        <td>🔄 Sincronização</td>
-                        <td>Percentual compartilhado entre LATARIA e DEPRECIAÇÃO.</td>
-                    </tr>
-                    <tr>
-                        <td>✍️ Textos manuais</td>
-                        <td>Atualizar uma categoria sem apagar textos de outras categorias ou textos manuais.</td>
-                    </tr>
-                    <tr>
-                        <td>📋 Copiar e limpar</td>
-                        <td>Copiar todo o conteúdo ou limpar somente após confirmação.</td>
-                    </tr>
-                </tbody>
-            </table>
-            <button class="btn btn-clear" style="align-self: flex-end; max-width: 120px;" onclick="closeRulesModal()">FECHAR</button>
+        <div class="brand-title">
+          <h1>Montador de Observações de Vistoria Veicular</h1>
+          <p>Padronização técnica, agrupamento bilateral e regras operacionais</p>
         </div>
+      </div>
+
+      <!-- Abas Principais -->
+      <nav class="main-tabs" role="tablist" aria-label="Categorias de Veículos">
+        <button type="button" class="main-tab-btn active" data-category="CARROS" onclick="switchCategory('CARROS')">
+          CARROS
+        </button>
+        <button type="button" class="main-tab-btn" data-category="MOTOS" onclick="switchCategory('MOTOS')">
+          MOTOS
+        </button>
+        <button type="button" class="main-tab-btn" data-category="CAMINHOES" onclick="switchCategory('CAMINHOES')">
+          CAMINHÕES
+        </button>
+      </nav>
     </div>
+  </header>
 
-    <div class="toast" id="toast">✅ Texto copiado com sucesso!</div>
+  <!-- Conteúdo Principal -->
+  <main class="container">
+    <!-- Coluna Esquerda: Formulário Dinâmico -->
+    <section id="workspace-area" aria-live="polite">
+      <!-- Renderizado dinamicamente via JavaScript -->
+    </section>
 
-    <script>
-        // ESTADO GLOBAL DO SISTEMA
-        let currentCategory = 'CARROS';
-        let currentSubTab = 'LUZES';
+    <!-- Coluna Direita: Painel Texto Gerado -->
+    <aside class="output-panel">
+      <div class="output-header">
+        <div class="output-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B98AFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+          </svg>
+          TEXTO GERADO PARA COPIAR
+        </div>
+        <span id="category-indicator" class="info-pill">CARROS</span>
+      </div>
 
-        const state = {
-            CARROS: createCategoryState('CARROS'),
-            MOTOS: createCategoryState('MOTOS'),
-            CAMINHOES: createCategoryState('CAMINHOES')
-        };
+      <!-- Alerta Amarelo Sincronizado Acima do Painel -->
+      <div id="output-alert-banner" class="alert-banner" role="alert">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:2px;">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+          <line x1="12" y1="9" x2="12" y2="13"></line>
+          <line x1="12" y1="17" x2="12.01" y2="17"></line>
+        </svg>
+        <div class="alert-banner-content">
+          <strong>ALERTA: 3 OU MAIS AVARIAS NA LATARIA!</strong>
+          <span>Verifique a aplicação de depreciação por avarias na lataria (<span id="output-damage-count">3</span> ocorrências).</span>
+          <div class="alert-sync-row">
+            <label for="output-dep-select">Depreciação:</label>
+            <select id="output-dep-select" onchange="handleManualDepChange(this.value)">
+              <option value="SEM DEPRECIAÇÃO">SEM DEPRECIAÇÃO</option>
+              <option value="70%">70%</option>
+              <option value="75%">75%</option>
+              <option value="80%">80%</option>
+              <option value="85%">85%</option>
+              <option value="90%">90%</option>
+              <option value="95%">95%</option>
+            </select>
+          </div>
+        </div>
+      </div>
 
-        const generatedTexts = {
-            CARROS: { LUZES: '', FAROIS: '', RETROVISORES: '', LATARIA: '', LANTERNA: '', OUTROS: '', DEPRECIAÇÃO: '' },
-            MOTOS: { LUZES: '', FAROIS: '', RETROVISORES: '', LATARIA: '', LANTERNA: '', OUTROS: '', DEPRECIAÇÃO: '' },
-            CAMINHOES: { LUZES: '', FAROIS: '', RETROVISORES: '', LATARIA: '', LANTERNA: '', OUTROS: '', DEPRECIAÇÃO: '' }
-        };
+      <div id="generated-output" class="output-box" tabindex="0">LIBERADO COM OBS.</div>
 
-        function createCategoryState(cat) {
-            return {
-                LUZES: {},
-                FAROIS: {},
-                RETROVISORES: {},
-                LATARIA: { avarias: {}, percentual: 'SEM DEPRECIAÇÃO' },
-                LANTERNA: {},
-                OUTROS: { p1: false, p2: false, p3: false, p4: false, pneus: false, plotado: false, rebaixado: false, manualText: '' },
-                DEPRECIAÇÃO: { sinistro: false, leilao: false, chassi: false, percentual: 'SEM DEPRECIAÇÃO', order: [] }
-            };
+      <div class="output-actions">
+        <button type="button" class="btn-primary" onclick="copyGeneratedText()">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          COPIAR TEXTO
+        </button>
+
+        <button type="button" class="btn-danger" onclick="openClearModal()">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="3 6 5 6 21 6"></polyline>
+            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+          </svg>
+          LIMPAR
+        </button>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Toast de Feedback -->
+  <div id="toast" class="toast" role="status">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    <span id="toast-msg">Texto copiado com sucesso!</span>
+  </div>
+
+  <!-- Botão Flutuante REGRAS -->
+  <button type="button" class="floating-rules-btn" onclick="toggleModal('rules-modal', true)">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"></circle>
+      <line x1="12" y1="16" x2="12" y2="12"></line>
+      <line x1="12" y1="8" x2="12.01" y2="8"></line>
+    </svg>
+    REGRAS
+  </button>
+
+  <!-- Marca d'água Fixa -->
+  <div class="watermark">3.0.2027 by Átila</div>
+
+  <!-- Modal de Regras Operacionais -->
+  <div id="rules-modal" class="modal-overlay" onclick="if(event.target===this) toggleModal('rules-modal', false)">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="rules-modal-title">
+      <div class="modal-header">
+        <h2 id="rules-modal-title">REGRAS OPERACIONAIS DO MONTADOR DE OBSERVAÇÕES</h2>
+        <button type="button" class="modal-close" onclick="toggleModal('rules-modal', false)" aria-label="Fechar">&times;</button>
+      </div>
+      <div class="modal-body">
+        <h3>1. Estrutura Geral e Texto Contínuo</h3>
+        <ul>
+          <li>O cabeçalho <strong>LIBERADO COM OBS.</strong> permanece em linha separada no topo.</li>
+          <li>Todas as demais ocorrências são consolidadas em um único parágrafo contínuo, sem quebras de linha entre grupos.</li>
+          <li>Sempre que houver qualquer avaria selecionada nas categorias aplicáveis, a cláusula <strong>LOCAIS AVARIADOS SEM COBERTURA EM CASO DE EVENTO.</strong> é inserida uma única vez ao final.</li>
+        </ul>
+
+        <h3>2. Agrupamento Bilateral Automático</h3>
+        <ul>
+          <li>Quando peças correspondentes dos lados motorista e passageiro possuem exatamente a mesma avaria, o sistema agrupa automaticamente (ex.: <em>FARÓIS AMBOS OS LADOS TRINCADOS</em>).</li>
+          <li>Quando as avarias diferem entre os lados, cada peça permanece individualizada.</li>
+          <li>Capa e espelho do retrovisor nunca são agrupados como se fossem a mesma peça.</li>
+        </ul>
+
+        <h3>3. Consolidação de Pequenos Reparos</h3>
+        <ul>
+          <li>Ocorrências em faróis, milhas, para-brisa, retrovisores, lanternas e reflexivos são unificadas na linha lógica: <strong>S/ DIREITO A PEQ. REPAROS: [OCORRÊNCIAS SEPARADAS POR PONTO E VÍRGULA].</strong></li>
+        </ul>
+
+        <h3>4. Regras Específicas de Caminhões</h3>
+        <ul>
+          <li><strong>Separação Cabine x Implemento:</strong> Avarias da CABINE e do IMPLEMENTO selecionado nunca são misturadas na mesma ocorrência, mesmo quando possuem o mesmo tipo de avaria.</li>
+          <li><strong>Implementos Independentes:</strong> Utilize apenas a subaba correspondente ao implemento acoplado ao veículo vistoriado.</li>
+          <li><strong>Lonas:</strong> A opção <em>RASGADO</em> está disponível exclusivamente para peças de lona (Lona de Cobertura e Lonas do Sider).</li>
+        </ul>
+
+        <h3>5. Depreciação e Alerta de 3+ Avarias</h3>
+        <ul>
+          <li><strong>Condições obrigatórias:</strong> Recuperado de Sinistro (70%), Leilão (70%) e Chassi Remarcado (80%). Sempre prevalece o menor percentual da Tabela FIPE.</li>
+          <li><strong>Alerta Amarelo:</strong> Quando a soma de <em>AMASSADO</em>, <em>ARRANHADO</em> e <em>QUEBRADO</em> na lataria atingir 3 ou mais ocorrências, o alerta é exibido com seletor sincronizado.</li>
+        </ul>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-primary" onclick="toggleModal('rules-modal', false)">ENTENDI</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Confirmação LIMPAR -->
+  <div id="clear-modal" class="modal-overlay" onclick="if(event.target===this) toggleModal('clear-modal', false)">
+    <div class="modal-card modal-sm" role="dialog" aria-modal="true" aria-labelledby="clear-modal-title">
+      <div class="modal-header">
+        <h2 id="clear-modal-title">CONFIRMAR LIMPEZA</h2>
+        <button type="button" class="modal-close" onclick="toggleModal('clear-modal', false)" aria-label="Fechar">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="color: var(--text-main); font-size: 0.9rem;">
+          Deseja realmente limpar todas as seleções e campos preenchidos na categoria <strong id="clear-category-name" style="color: var(--accent-lilac);">CARROS</strong>?
+        </p>
+        <p style="margin-top: 8px; font-size: 0.8rem;">Esta ação removerá todas as avarias, cláusulas e opções de depreciação selecionadas nesta categoria.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" onclick="toggleModal('clear-modal', false)">CANCELAR</button>
+        <button type="button" class="btn-danger" onclick="confirmClearCategory()">SIM, LIMPAR TUDO</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * MONTADOR DE OBSERVAÇÕES DE VISTORIA VEICULAR
+     * Arquitetura de Dados, Regras de Agrupamento, Abreviações e Renderização
+     * =========================================================================
+     */
+
+    // 1. Dicionário Oficial de Abreviações (Aplicado exclusivamente no texto gerado)
+    const ABBREVIATIONS = [
+      { from: /\bEM AMBOS OS LADOS\b/g, to: 'AMBOS OS LADOS' },
+      { from: /\bSEM DIREITO A PEQUENOS REPAROS\b/g, to: 'S/ DIREITO A PEQ. REPAROS' },
+      { from: /\bSEM GRADE SUPERIOR\b/g, to: 'S/ GRADE SUP.' },
+      { from: /\bSEM GRADE INFERIOR\b/g, to: 'S/ GRADE INF.' },
+      { from: /\bCAPA DO RETROVISOR\b/g, to: 'CAPA RETROV.' },
+      { from: /\bESPELHO DO RETROVISOR\b/g, to: 'ESPELHO RETROV.' },
+      { from: /\bLADO MOTORISTA\b/g, to: 'LD MOTORISTA' },
+      { from: /\bLADO PASSAGEIRO\b/g, to: 'LD PASSAGEIRO' },
+      { from: /\bTAMPA TRASEIRA\b/g, to: 'TAMPA TRAS.' },
+      { from: /\bLATERAL COMPLETA\b/g, to: 'LAT. COMPLETA' },
+      { from: /\bPINTURA QUEIMADA\b/g, to: 'PINT. QUEIMADA' },
+      { from: /\bGRADE SUPERIOR\b/g, to: 'GRADE SUP.' },
+      { from: /\bGRADE INFERIOR\b/g, to: 'GRADE INF.' },
+      { from: /\bPARA-CHOQUE\b/g, to: 'P-CHOQUE' },
+      { from: /\bPARA-LAMA\b/g, to: 'P-LAMA' },
+      { from: /\bPARALAMA\b/g, to: 'P-LAMA' },
+      { from: /\bRETROVISOR\b/g, to: 'RETROV.' },
+      { from: /\bDEPRECIAÇÃO\b/g, to: 'DEPREC.' },
+      { from: /\bOBSERVAÇÕES\b/g, to: 'OBS.' },
+      { from: /\bQUILOMETRAGEM\b/g, to: 'KM' },
+      { from: /\bIDENTIFICAÇÃO\b/g, to: 'IDENT.' },
+      { from: /\bLANTERNA\b/g, to: 'LANT.' },
+      { from: /\bREFLEXIVO\b/g, to: 'REFLEX.' },
+      { from: /\bPARA-BRISA\b/g, to: 'PARABR.' },
+      { from: /\bPARABRISA\b/g, to: 'PARABR.' },
+      { from: /\bDIANTEIRO\b/g, to: 'DIANT.' },
+      { from: /\bDIANTEIRA\b/g, to: 'DIANT.' },
+      { from: /\bTRASEIRO\b/g, to: 'TRAS.' },
+      { from: /\bTRASEIRA\b/g, to: 'TRAS.' },
+      { from: /\bINFILTRAÇÃO\b/g, to: 'INFILT.' },
+      { from: /\bRECUPERADO\b/g, to: 'RECUP.' },
+      { from: /\bRECUPERADA\b/g, to: 'RECUP.' },
+      { from: /\bAMARELADO\b/g, to: 'AMAREL.' },
+      { from: /\bAMARELADA\b/g, to: 'AMAREL.' },
+      { from: /\bARRANHADO\b/g, to: 'ARRANH.' },
+      { from: /\bARRANHADA\b/g, to: 'ARRANH.' },
+      { from: /\bARRANHADOS\b/g, to: 'ARRANH.' },
+      { from: /\bARRANHADAS\b/g, to: 'ARRANH.' },
+      { from: /\bPINTURA\b/g, to: 'PINT.' }
+    ];
+
+    function applyOfficialAbbreviations(text) {
+      let result = text;
+      ABBREVIATIONS.forEach(rule => {
+        result = result.replace(rule.from, rule.to);
+      });
+      return result;
+    }
+
+    // 2. Definições Estruturais de Peças e Avarias
+    const CARROS_CONFIG = {
+      subtabs: [
+        { id: 'PAINEL', label: 'PAINEL' },
+        { id: 'FRENTE', label: 'FRENTE' },
+        { id: 'LAT_MOT', label: 'LATERAL MOTORISTA' },
+        { id: 'TRASEIRA', label: 'TRASEIRA' },
+        { id: 'LAT_PAS', label: 'LATERAL PASSAGEIRO' },
+        { id: 'TETO', label: 'TETO' },
+        { id: 'OUTROS', label: 'OUTROS' },
+        { id: 'DEPRECIACAO', label: 'DEPRECIAÇÃO' }
+      ],
+      panelLights: ['INJEÇÃO', 'AIRBAG', 'ABS', 'BATERIA', 'ÓLEO', 'TEMPERATURA'],
+      parts: {
+        // Pequenos reparos
+        FAROL_MOT: { label: 'FAROL LADO MOTORISTA', tab: 'FRENTE', group: 'PEQ_REPARO', options: ['TRINCADO', 'RECUPERADO', 'QUEBRADO', 'ARRANHADO', 'AMARELADO', 'INFILTRAÇÃO'] },
+        FAROL_PAS: { label: 'FAROL LADO PASSAGEIRO', tab: 'FRENTE', group: 'PEQ_REPARO', options: ['TRINCADO', 'RECUPERADO', 'QUEBRADO', 'ARRANHADO', 'AMARELADO', 'INFILTRAÇÃO'] },
+        MILHA_MOT: { label: 'MILHA LADO MOTORISTA', tab: 'FRENTE', group: 'PEQ_REPARO', options: ['TRINCADO', 'QUEBRADO', 'INFILTRAÇÃO'] },
+        MILHA_PAS: { label: 'MILHA LADO PASSAGEIRO', tab: 'FRENTE', group: 'PEQ_REPARO', options: ['TRINCADO', 'QUEBRADO', 'INFILTRAÇÃO'] },
+        PARABRISA: { label: 'PARABRISA', tab: 'FRENTE', group: 'PEQ_REPARO', options: ['PONTOS', 'TRINCADO', 'QUEBRADO'] },
+
+        // Grades
+        GRADE_SUP: { label: 'GRADE SUPERIOR', tab: 'FRENTE', group: 'GRADE', options: ['TRINCADO', 'QUEBRADO', 'SEM GRADE SUPERIOR'] },
+        GRADE_INF: { label: 'GRADE INFERIOR', tab: 'FRENTE', group: 'GRADE', options: ['TRINCADO', 'QUEBRADO', 'SEM GRADE INFERIOR'] },
+
+        // Lataria Frente
+        CAPO: { label: 'CAPÔ', tab: 'FRENTE', group: 'LATARIA', options: ['AMASSADO', 'ARRANHADO', 'PINTURA QUEIMADA'] },
+        PCHOQUE_DIANT: { label: 'PARA-CHOQUE DIANTEIRO', tab: 'FRENTE', group: 'LATARIA', options: ['AMASSADO', 'ARRANHADO', 'PINTURA QUEIMADA'] },
+
+        // Lateral Motorista
+        CAPA_RET_MOT: { label: 'CAPA DO RETROVISOR LADO MOTORISTA', uiLabel: 'CAPA DO RETROVISOR', tab: 'LAT_MOT', group: 'PEQ_REPARO', options: ['ARRANHADO', 'QUEBRADO', 'AUSENTE'] },
+        ESP_RET_MOT: { label: 'ESPELHO DO RETROVISOR LADO MOTORISTA', uiLabel: 'ESPELHO DO RETROVISOR', tab: 'LAT_MOT', group: 'PEQ_REPARO', options: ['ARRANHADO', 'QUEBRADO', 'AUSENTE'] },
+        PLAMA_DIANT_MOT: { label: 'PARALAMA DIANTEIRO LADO MOTORISTA', uiLabel: 'PARALAMA DIANTEIRO', tab: 'LAT_MOT', group: 'LATARIA', options: ['AMASSADO', 'ARRANHADO', 'PINTURA QUEIMADA'] },
+        PORTA_DIANT_MOT: { label: 'PORTA DIANTEIRA LADO MOTORISTA', uiLabel: 'PORTA DIANTEIRA', tab: 'LAT_MOT', group: 'LATARIA', options: ['AMASSADO', 'ARRANHADO', 'PINTURA QUEIMADA'] },
+        PORTA_TRAS_MOT: { label: 'PORTA TRASEIRA LADO MOTORISTA', uiLabel: 'PORTA TRASEIRA', tab: 'LAT_MOT', group: 'LATARIA', options: ['AMASSADO', 'ARRANHADO', 'PINTURA QUEIMADA'] },
+        PLAMA_TRAS_MOT: { label: 'PARALAMA TRASEIRO LADO MOTORISTA', uiLabel: 'PARALAMA TRASEIRO', tab: 'LAT_MOT', group: 'LATARIA', options: ['AMASSADO', 'ARRANHADO', 'PINTURA QUEIMADA'] },
+        LAT_COMP_MOT: { label: 'LATERAL COMPLETA LADO MOTORISTA', uiLabel: 'LATERAL COMPLETA', tab: 'LAT_MOT', group: 'LATARIA', options: ['AMASSADO', 'ARRANHADO', 'PINTURA QUEIMADA'] },
+
+        // Traseira
+        LANT_MOT: { label: 'LANTERNA LADO MOTORISTA', tab: 'TRASEIRA', group: 'PEQ_REPARO', options: ['TRINCADO', 'RECUPERADO', 'QUEBRADO', 'ARRANHADO', 'AMARELADO', 'INFILTRAÇÃO'] },
+        LANT_PAS: { label: 'LANTERNA LADO PASSAGEIRO', tab: 'TRASEIRA', group: 'PEQ_REPARO', options: ['TRINCADO', 'RECUPERADO', 'QUEBRADO', 'ARRANHADO', 'AMARELADO', 'INFILTRAÇÃO'] },
+        REFL_MOT: { label: 'REFLEXIVO LADO MOTORISTA', tab: 'TRASEIRA', group: 'PEQ_REPARO', options: ['TRINCADO', 'QUEBRADO', 'ARRANHADO', 'AMARELADO', 'INFILTRAÇÃO'] },
+        REFL_PAS: { label: 'REFLEXIVO LADO PASSAGEIRO', tab: 'TRASEIRA', group: 'PEQ_REPARO', options: ['TRINCADO', 'QUEBRADO', 'ARRANHADO', 'AMARELADO', 'INFILTRAÇÃO'] },
+        TAMPA_TRAS: { label: 'TAMPA TRASEIRA', tab: 'TRASEIRA', group: 'LATARIA', options: ['AMASSADO', 'ARRANHADO', 'PINTURA QUEIMADA'] },
+        PCHOQUE_TRAS: { label: 'PARA-CHOQUE TRASEIRO', tab: 'TRASEIRA', group: 'LATARIA', options: ['AMASSADO', 'ARRANHADO', 'PINTURA QUEIMADA'] },
+
+        // Lateral Passageiro
+        CAPA_RET_PAS: { label: 'CAPA DO RETROVISOR LADO PASSAGEIRO', uiLabel: 'CAPA DO RETROVISOR', tab: 'LAT_PAS', group: 'PEQ_REPARO', options: ['ARRANHADO', 'QUEBRADO', 'AUSENTE'] },
+        ESP_RET_PAS: { label: 'ESPELHO DO RETROVISOR LADO PASSAGEIRO', uiLabel: 'ESPELHO DO RETROVISOR', tab: 'LAT_PAS', group: 'PEQ_REPARO', options: ['ARRANHADO', 'QUEBRADO', 'AUSENTE'] },
+        PLAMA_DIANT_PAS: { label: 'PARALAMA DIANTEIRO LADO PASSAGEIRO', uiLabel: 'PARALAMA DIANTEIRO', tab: 'LAT_PAS', group: 'LATARIA', options: ['AMASSADO', 'ARRANHADO', 'PINTURA QUEIMADA'] },
+        PORTA_DIANT_PAS: { label: 'PORTA DIANTEIRA LADO PASSAGEIRO', uiLabel: 'PORTA DIANTEIRA', tab: 'LAT_PAS', group: 'LATARIA', options: ['AMASSADO', 'ARRANHADO', 'PINTURA QUEIMADA'] },
+        PORTA_TRAS_PAS: { label: 'PORTA TRASEIRA LADO PASSAGEIRO', uiLabel: 'PORTA TRASEIRA', tab: 'LAT_PAS', group: 'LATARIA', options: ['AMASSADO', 'ARRANHADO', 'PINTURA QUEIMADA'] },
+        PLAMA_TRAS_PAS: { label: 'PARALAMA TRASEIRO LADO PASSAGEIRO', uiLabel: 'PARALAMA TRASEIRO', tab: 'LAT_PAS', group: 'LATARIA', options: ['AMASSADO', 'ARRANHADO', 'PINTURA QUEIMADA'] },
+        LAT_COMP_PAS: { label: 'LATERAL COMPLETA LADO PASSAGEIRO', uiLabel: 'LATERAL COMPLETA', tab: 'LAT_PAS', group: 'LATARIA', options: ['AMASSADO', 'ARRANHADO', 'PINTURA QUEIMADA'] },
+
+        // Teto
+        TETO: { label: 'TETO', tab: 'TETO', group: 'LATARIA', options: ['AMASSADO', 'ARRANHADO', 'PINTURA QUEIMADA'] }
+      }
+    };
+
+    const MOTOS_CONFIG = {
+      subtabs: [
+        { id: 'GERAL', label: 'COMPONENTES & LUZES' },
+        { id: 'OUTROS', label: 'OUTROS' },
+        { id: 'DEPRECIACAO', label: 'DEPRECIAÇÃO' }
+      ],
+      panelLights: ['INJEÇÃO', 'ABS', 'BATERIA'],
+      parts: {
+        FAROL_PRINC: { label: 'FAROL PRINCIPAL', section: 'FARÓIS E SETAS DIANTEIRAS', group: 'PEQ_REPARO', options: ['TRINCADO', 'QUEBRADO', 'ARRANHADO', 'INFILTRAÇÃO'] },
+        SETA_DIANT_ESQ: { label: 'SETA LADO ESQUERDO', section: 'FARÓIS E SETAS DIANTEIRAS', group: 'PEQ_REPARO', options: ['TRINCADO', 'QUEBRADO', 'ARRANHADO', 'AUSENTE'] },
+        SETA_DIANT_DIR: { label: 'SETA LADO DIREITO', section: 'FARÓIS E SETAS DIANTEIRAS', group: 'PEQ_REPARO', options: ['TRINCADO', 'QUEBRADO', 'ARRANHADO', 'AUSENTE'] },
+        RETROV_ESQ: { label: 'RETROVISOR LADO ESQUERDO', section: 'RETROVISORES', group: 'PEQ_REPARO', options: ['TRINCADO', 'QUEBRADO', 'ARRANHADO', 'AUSENTE'] },
+        RETROV_DIR: { label: 'RETROVISOR LADO DIREITO', section: 'RETROVISORES', group: 'PEQ_REPARO', options: ['TRINCADO', 'QUEBRADO', 'ARRANHADO', 'AUSENTE'] },
+        LANT_TRAS: { label: 'LANTERNA TRASEIRA', section: 'LANTERNA E SETAS TRASEIRAS', group: 'PEQ_REPARO', options: ['TRINCADO', 'QUEBRADO', 'ARRANHADO', 'INFILTRAÇÃO'] },
+        SETA_TRAS_ESQ: { label: 'SETA TRASEIRA LADO ESQUERDO', section: 'LANTERNA E SETAS TRASEIRAS', group: 'PEQ_REPARO', options: ['TRINCADO', 'QUEBRADO', 'ARRANHADO', 'AUSENTE'] },
+        SETA_TRAS_DIR: { label: 'SETA TRASEIRA LADO DIREITO', section: 'LANTERNA E SETAS TRASEIRAS', group: 'PEQ_REPARO', options: ['TRINCADO', 'QUEBRADO', 'ARRANHADO', 'AUSENTE'] },
+        TANQUE_MOTO: { label: 'TANQUE DE COMBUSTÍVEL', section: 'CARENAGEM E LATARIA', group: 'LATARIA', options: ['AMASSADO', 'ARRANHADO', 'PINTURA QUEIMADA'] },
+        CARENAGEM_ESQ: { label: 'CARENAGEM LADO ESQUERDO', section: 'CARENAGEM E LATARIA', group: 'LATARIA', options: ['AMASSADO', 'ARRANHADO', 'QUEBRADO', 'TRINCADO'] },
+        CARENAGEM_DIR: { label: 'CARENAGEM LADO DIREITO', section: 'CARENAGEM E LATARIA', group: 'LATARIA', options: ['AMASSADO', 'ARRANHADO', 'QUEBRADO', 'TRINCADO'] },
+        PLAMA_DIANT_MOTO: { label: 'PARALAMA DIANTEIRO', section: 'CARENAGEM E LATARIA', group: 'LATARIA', options: ['ARRANHADO', 'QUEBRADO', 'TRINCADO'] },
+        ESCAPAMENTO: { label: 'ESCAPAMENTO', section: 'CARENAGEM E LATARIA', group: 'LATARIA', options: ['AMASSADO', 'ARRANHADO'] }
+      }
+    };
+
+    const CAMINHOES_CONFIG = {
+      subtabs: [
+        { id: 'CABINE', label: 'CABINE' },
+        { id: 'CARROCERIA_ABERTA', label: 'CARROCERIA ABERTA' },
+        { id: 'BAU', label: 'BAÚ' },
+        { id: 'SIDER', label: 'SIDER' },
+        { id: 'TANQUE', label: 'TANQUE' },
+        { id: 'BASCULANTE', label: 'BASCULANTE' },
+        { id: 'OUTROS_IMPL', label: 'OUTROS IMPLEMENTOS' },
+        { id: 'OUTROS', label: 'OUTROS' },
+        { id: 'DEPRECIACAO', label: 'DEPRECIAÇÃO' }
+      ],
+      panelLights: ['INJEÇÃO', 'AIRBAG', 'ABS'],
+      cabineParts: {
+        // 7.1 Parte Dianteira
+        CAB_PCHOQUE_DIANT: { label: 'PARA-CHOQUE DIANTEIRO', region: 'PARTE DIANTEIRA', group: 'CAB_LATARIA', options: ['AMASSADO', 'ARRANHADO', 'QUEBRADO', 'TRINCADO', 'PINTURA QUEIMADA'] },
+        CAB_GRADE_FRONT: { label: 'GRADE FRONTAL', region: 'PARTE DIANTEIRA', group: 'CAB_LATARIA', options: ['QUEBRADO', 'TRINCADO', 'AUSENTE'] },
+        CAB_PLAMA_DIANT_MOT: { label: 'PARA-LAMA DIANTEIRO LADO MOTORISTA', region: 'PARTE DIANTEIRA', group: 'CAB_LATARIA', options: ['AMASSADO', 'ARRANHADO', 'QUEBRADO', 'PINTURA QUEIMADA'] },
+        CAB_PLAMA_DIANT_PAS: { label: 'PARA-LAMA DIANTEIRO LADO PASSAGEIRO', region: 'PARTE DIANTEIRA', group: 'CAB_LATARIA', options: ['AMASSADO', 'ARRANHADO', 'QUEBRADO', 'PINTURA QUEIMADA'] },
+        CAB_FRENTE: { label: 'FRENTE DA CABINE', region: 'PARTE DIANTEIRA', group: 'CAB_LATARIA', options: ['AMASSADO', 'ARRANHADO', 'QUEBRADO', 'TRINCADO', 'PINTURA QUEIMADA'] },
+
+        // 7.2 Lateral Motorista
+        CAB_CAPA_RET_MOT: { label: 'CAPA DO RETROVISOR LADO MOTORISTA', region: 'LATERAL MOTORISTA', group: 'PEQ_REPARO', options: ['ARRANHADO', 'QUEBRADO', 'TRINCADO', 'AUSENTE'] },
+        CAB_ESP_RET_MOT: { label: 'ESPELHO DO RETROVISOR LADO MOTORISTA', region: 'LATERAL MOTORISTA', group: 'PEQ_REPARO', options: ['ARRANHADO', 'QUEBRADO', 'TRINCADO', 'AUSENTE'] },
+        CAB_PLAMA_TRAS_MOT: { label: 'PARA-LAMA TRASEIRO LADO MOTORISTA', region: 'LATERAL MOTORISTA', group: 'CAB_LATARIA', options: ['AMASSADO', 'ARRANHADO', 'QUEBRADO', 'PINTURA QUEIMADA'] },
+        CAB_PORTA_MOT: { label: 'PORTA LADO MOTORISTA', region: 'LATERAL MOTORISTA', group: 'CAB_LATARIA', options: ['AMASSADO', 'ARRANHADO', 'QUEBRADO', 'PINTURA QUEIMADA'] },
+        CAB_LAT_MOT: { label: 'LATERAL DA CABINE LADO MOTORISTA', region: 'LATERAL MOTORISTA', group: 'CAB_LATARIA', options: ['AMASSADO', 'ARRANHADO', 'QUEBRADO', 'PINTURA QUEIMADA'] },
+
+        // 7.3 Lateral Passageiro
+        CAB_CAPA_RET_PAS: { label: 'CAPA DO RETROVISOR LADO PASSAGEIRO', region: 'LATERAL PASSAGEIRO', group: 'PEQ_REPARO', options: ['ARRANHADO', 'QUEBRADO', 'TRINCADO', 'AUSENTE'] },
+        CAB_ESP_RET_PAS: { label: 'ESPELHO DO RETROVISOR LADO PASSAGEIRO', region: 'LATERAL PASSAGEIRO', group: 'PEQ_REPARO', options: ['ARRANHADO', 'QUEBRADO', 'TRINCADO', 'AUSENTE'] },
+        CAB_PLAMA_TRAS_PAS: { label: 'PARA-LAMA TRASEIRO LADO PASSAGEIRO', region: 'LATERAL PASSAGEIRO', group: 'CAB_LATARIA', options: ['AMASSADO', 'ARRANHADO', 'QUEBRADO', 'PINTURA QUEIMADA'] },
+        CAB_PORTA_PAS: { label: 'PORTA LADO PASSAGEIRO', region: 'LATERAL PASSAGEIRO', group: 'CAB_LATARIA', options: ['AMASSADO', 'ARRANHADO', 'QUEBRADO', 'PINTURA QUEIMADA'] },
+        CAB_LAT_PAS: { label: 'LATERAL DA CABINE LADO PASSAGEIRO', region: 'LATERAL PASSAGEIRO', group: 'CAB_LATARIA', options: ['AMASSADO', 'ARRANHADO', 'QUEBRADO', 'PINTURA QUEIMADA'] },
+
+        // 7.4 Parte Traseira da Cabine
+        CAB_TRASEIRA: { label: 'TRASEIRA DA CABINE', region: 'PARTE TRASEIRA DA CABINE', group: 'CAB_LATARIA', options: ['AMASSADO', 'ARRANHADO', 'QUEBRADO', 'TRINCADO', 'PINTURA QUEIMADA'] },
+
+        // 7.5 Parte Superior da Cabine
+        CAB_TETO: { label: 'TETO DA CABINE', region: 'PARTE SUPERIOR DA CABINE', group: 'CAB_LATARIA', options: ['AMASSADO', 'ARRANHADO', 'QUEBRADO', 'TRINCADO', 'PINTURA QUEIMADA'] },
+
+        // 8. Iluminação e Vidros
+        CAB_FAROL_MOT: { label: 'FAROL LADO MOTORISTA', region: 'ILUMINAÇÃO E VIDROS', group: 'PEQ_REPARO', options: ['TRINCADO', 'RECUPERADO', 'QUEBRADO', 'ARRANHADO', 'AMARELADO', 'INFILTRAÇÃO'] },
+        CAB_FAROL_PAS: { label: 'FAROL LADO PASSAGEIRO', region: 'ILUMINAÇÃO E VIDROS', group: 'PEQ_REPARO', options: ['TRINCADO', 'RECUPERADO', 'QUEBRADO', 'ARRANHADO', 'AMARELADO', 'INFILTRAÇÃO'] },
+        CAB_MILHA_MOT: { label: 'FAROL DE MILHA LADO MOTORISTA', region: 'ILUMINAÇÃO E VIDROS', group: 'PEQ_REPARO', options: ['TRINCADO', 'QUEBRADO', 'INFILTRAÇÃO'] },
+        CAB_MILHA_PAS: { label: 'FAROL DE MILHA LADO PASSAGEIRO', region: 'ILUMINAÇÃO E VIDROS', group: 'PEQ_REPARO', options: ['TRINCADO', 'QUEBRADO', 'INFILTRAÇÃO'] },
+        CAB_PARABRISA: { label: 'PARA-BRISA', region: 'ILUMINAÇÃO E VIDROS', group: 'PEQ_REPARO', options: ['PONTOS', 'TRINCADO', 'QUEBRADO'] },
+        CAB_LANT_MOT: { label: 'LANTERNA LADO MOTORISTA', region: 'ILUMINAÇÃO E VIDROS', group: 'PEQ_REPARO', options: ['TRINCADO', 'RECUPERADO', 'QUEBRADO', 'ARRANHADO', 'AMARELADO', 'INFILTRAÇÃO', 'AUSENTE'] },
+        CAB_LANT_PAS: { label: 'LANTERNA LADO PASSAGEIRO', region: 'ILUMINAÇÃO E VIDROS', group: 'PEQ_REPARO', options: ['TRINCADO', 'RECUPERADO', 'QUEBRADO', 'ARRANHADO', 'AMARELADO', 'INFILTRAÇÃO', 'AUSENTE'] }
+      },
+      // 10 & 11. Implementos e Seleção Inteligente de Avarias
+      implementos: {
+        CARROCERIA_ABERTA: {
+          title: 'CARROCERIA ABERTA',
+          parts: {
+            CA_GRADE_FRONTAL: { label: 'GRADE FRONTAL', options: ['AMASSADO', 'ARRANHADO', 'PINTURA QUEIMADA', 'QUEBRADO', 'TRINCADO'] },
+            CA_ARCO_LONA: { label: 'ARCO DA LONA', options: ['AMASSADO', 'ARRANHADO', 'QUEBRADO', 'TRINCADO', 'AUSENTE'] },
+            CA_LONA_COBERTURA: { label: 'LONA DE COBERTURA', isLona: true, options: ['RASGADO', 'ARRANHADO', 'AUSENTE'] },
+            CA_ASSOALHO: { label: 'ASSOALHO', options: ['ARRANHADO', 'QUEBRADO', 'TRINCADO'] },
+            CA_SUPORTES: { label: 'SUPORTES E FIXAÇÕES', options: ['AMASSADO', 'QUEBRADO', 'TRINCADO', 'AUSENTE'] }
+          }
+        },
+        BAU: {
+          title: 'BAÚ',
+          parts: {
+            BAU_PAINEL_FRONT: { label: 'PAINEL FRONTAL DO BAÚ', options: ['AMASSADO', 'ARRANHADO', 'PINTURA QUEIMADA', 'QUEBRADO', 'TRINCADO'] },
+            BAU_CHAPA_MOT: { label: 'CHAPA LATERAL LADO MOTORISTA', options: ['AMASSADO', 'ARRANHADO', 'PINTURA QUEIMADA', 'QUEBRADO', 'TRINCADO'] },
+            BAU_CHAPA_PAS: { label: 'CHAPA LATERAL LADO PASSAGEIRO', options: ['AMASSADO', 'ARRANHADO', 'PINTURA QUEIMADA', 'QUEBRADO', 'TRINCADO'] },
+            BAU_PORTAS_TRAS: { label: 'PORTAS TRASEIRAS', options: ['AMASSADO', 'ARRANHADO', 'PINTURA QUEIMADA', 'QUEBRADO', 'TRINCADO'] },
+            BAU_TETO: { label: 'TETO DO BAÚ', options: ['AMASSADO', 'ARRANHADO', 'PINTURA QUEIMADA', 'QUEBRADO', 'TRINCADO'] }
+          }
+        },
+        SIDER: {
+          title: 'SIDER',
+          parts: {
+            SID_PAINEL_FRONT: { label: 'PAINEL FRONTAL', options: ['AMASSADO', 'ARRANHADO', 'PINTURA QUEIMADA', 'QUEBRADO', 'TRINCADO'] },
+            SID_LONA_MOT: { label: 'LONA LATERAL LADO MOTORISTA', isLona: true, options: ['RASGADO', 'ARRANHADO', 'AUSENTE'] },
+            SID_EST_MOT: { label: 'ESTRUTURA LATERAL LADO MOTORISTA', options: ['AMASSADO', 'ARRANHADO', 'PINTURA QUEIMADA', 'QUEBRADO', 'TRINCADO'] },
+            SID_LONA_PAS: { label: 'LONA LATERAL LADO PASSAGEIRO', isLona: true, options: ['RASGADO', 'ARRANHADO', 'AUSENTE'] },
+            SID_EST_PAS: { label: 'ESTRUTURA LATERAL LADO PASSAGEIRO', options: ['AMASSADO', 'ARRANHADO', 'PINTURA QUEIMADA', 'QUEBRADO', 'TRINCADO'] },
+            SID_PORTAS_TRAS: { label: 'PORTAS TRASEIRAS', options: ['AMASSADO', 'ARRANHADO', 'PINTURA QUEIMADA', 'QUEBRADO', 'TRINCADO'] },
+            SID_LONA_SUP: { label: 'LONA SUPERIOR', isLona: true, options: ['RASGADO', 'ARRANHADO', 'AUSENTE'] },
+            SID_EST_SUP: { label: 'ESTRUTURA SUPERIOR', options: ['AMASSADO', 'ARRANHADO', 'PINTURA QUEIMADA', 'QUEBRADO', 'TRINCADO'] }
+          }
+        },
+        TANQUE: {
+          title: 'TANQUE',
+          parts: {
+            TNQ_PAINEL_FRONT: { label: 'PAINEL FRONTAL DO TANQUE', options: ['AMASSADO', 'ARRANHADO', 'PINTURA QUEIMADA', 'TRINCADO'] },
+            TNQ_LAT_MOT: { label: 'LATERAL DO TANQUE LADO MOTORISTA', options: ['AMASSADO', 'ARRANHADO', 'PINTURA QUEIMADA', 'TRINCADO'] },
+            TNQ_LAT_PAS: { label: 'LATERAL DO TANQUE LADO PASSAGEIRO', options: ['AMASSADO', 'ARRANHADO', 'PINTURA QUEIMADA', 'TRINCADO'] },
+            TNQ_TAMPA_TRAS: { label: 'TAMPA TRASEIRA DO TANQUE', options: ['AMASSADO', 'ARRANHADO', 'PINTURA QUEIMADA', 'TRINCADO'] },
+            TNQ_PASSARELA: { label: 'PASSARELA', options: ['AMASSADO', 'ARRANHADO', 'QUEBRADO', 'TRINCADO', 'AUSENTE'] },
+            TNQ_ESCADA: { label: 'ESCADA', options: ['AMASSADO', 'ARRANHADO', 'QUEBRADO', 'TRINCADO', 'AUSENTE'] },
+            TNQ_PROT_LAT: { label: 'PROTEÇÕES LATERAIS', options: ['AMASSADO', 'ARRANHADO', 'PINTURA QUEIMADA', 'QUEBRADO', 'TRINCADO', 'AUSENTE'] }
+          }
+        },
+        BASCULANTE: {
+          title: 'BASCULANTE',
+          parts: {
+            BSC_PAINEL_FRONT: { label: 'PAINEL FRONTAL DA CAÇAMBA', options: ['AMASSADO', 'ARRANHADO', 'PINTURA QUEIMADA', 'QUEBRADO', 'TRINCADO'] },
+            BSC_LAT_MOT: { label: 'LATERAL DA CAÇAMBA LADO MOTORISTA', options: ['AMASSADO', 'ARRANHADO', 'PINTURA QUEIMADA', 'QUEBRADO', 'TRINCADO'] },
+            BSC_LAT_PAS: { label: 'LATERAL DA CAÇAMBA LADO PASSAGEIRO', options: ['AMASSADO', 'ARRANHADO', 'PINTURA QUEIMADA', 'QUEBRADO', 'TRINCADO'] },
+            BSC_TAMPA_TRAS: { label: 'TAMPA TRASEIRA DA CAÇAMBA', options: ['AMASSADO', 'ARRANHADO', 'PINTURA QUEIMADA', 'QUEBRADO', 'TRINCADO'] },
+            BSC_PROT_LAT: { label: 'PROTEÇÕES LATERAIS', options: ['AMASSADO', 'ARRANHADO', 'PINTURA QUEIMADA', 'QUEBRADO', 'TRINCADO', 'AUSENTE'] }
+          }
+        },
+        OUTROS_IMPL: {
+          title: 'OUTROS IMPLEMENTOS',
+          parts: {
+            OUT_PAINEL_FRONT: { label: 'PAINEL FRONTAL', options: ['AMASSADO', 'ARRANHADO', 'PINTURA QUEIMADA', 'QUEBRADO', 'TRINCADO'] },
+            OUT_LAT_MOT: { label: 'LATERAL LADO MOTORISTA', options: ['AMASSADO', 'ARRANHADO', 'PINTURA QUEIMADA', 'QUEBRADO', 'TRINCADO'] },
+            OUT_LAT_PAS: { label: 'LATERAL LADO PASSAGEIRO', options: ['AMASSADO', 'ARRANHADO', 'PINTURA QUEIMADA', 'QUEBRADO', 'TRINCADO'] },
+            OUT_PARTE_TRAS: { label: 'PARTE TRASEIRA', options: ['AMASSADO', 'ARRANHADO', 'PINTURA QUEIMADA', 'QUEBRADO', 'TRINCADO'] }
+          }
         }
+      }
+    };
 
-        window.onload = function() {
-            updateSubTabLabels();
-            renderSubTab();
-        };
+    // 3. Estado Global Independente por Categoria
+    function createEmptyCategoryState(defaultSubtab) {
+      return {
+        activeSubtab: defaultSubtab,
+        panelLights: [],
+        selections: {}, // { partKey: ['AVARIA1', 'AVARIA2'] }
+        quickPhrases: [],
+        clauses: [],
+        freeText: '',
+        depConditions: {
+          sinistro: false,
+          leilao: false,
+          chassi: false
+        },
+        manualDep: 'SEM DEPRECIAÇÃO'
+      };
+    }
 
-        function updateSubTabLabels() {
-            const btnFarois = document.getElementById('tabBtnFarois');
-            if (btnFarois) {
-                btnFarois.innerHTML = (currentCategory === 'MOTOS') ? '🔦 FARÓIS' : '🔦 FARÓIS E PARABRISA';
-            }
+    const appState = {
+      activeCategory: 'CARROS',
+      CARROS: createEmptyCategoryState('PAINEL'),
+      MOTOS: createEmptyCategoryState('GERAL'),
+      CAMINHOES: createEmptyCategoryState('CABINE')
+    };
+
+    // 4. Manipuladores de Estado
+    function switchCategory(cat) {
+      appState.activeCategory = cat;
+      document.querySelectorAll('.main-tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.category === cat);
+      });
+      document.getElementById('category-indicator').textContent = cat === 'CAMINHOES' ? 'CAMINHÕES' : cat;
+      renderWorkspace();
+      updateGeneratedOutput();
+    }
+
+    function switchSubtab(subtabId) {
+      const cat = appState.activeCategory;
+      appState[cat].activeSubtab = subtabId;
+      renderWorkspace();
+    }
+
+    function togglePanelLight(light) {
+      const state = appState[appState.activeCategory];
+      const idx = state.panelLights.indexOf(light);
+      if (idx === -1) state.panelLights.push(light);
+      else state.panelLights.splice(idx, 1);
+      renderWorkspace();
+      updateGeneratedOutput();
+    }
+
+    function togglePartDamage(partKey, damage) {
+      const state = appState[appState.activeCategory];
+      if (!state.selections[partKey]) {
+        state.selections[partKey] = [];
+      }
+      const list = state.selections[partKey];
+      const idx = list.indexOf(damage);
+      if (idx === -1) {
+        // Regras de exclusividade para grades ausentes
+        if (damage === 'SEM GRADE SUPERIOR' || damage === 'SEM GRADE INFERIOR') {
+          state.selections[partKey] = [damage];
+        } else {
+          state.selections[partKey] = list.filter(item => !item.startsWith('SEM GRADE'));
+          state.selections[partKey].push(damage);
         }
+      } else {
+        list.splice(idx, 1);
+      }
+      if (state.selections[partKey].length === 0) {
+        delete state.selections[partKey];
+      }
+      renderWorkspace();
+      updateGeneratedOutput();
+    }
 
-        function switchMainTab(cat) {
-            currentCategory = cat;
-            document.querySelectorAll('.main-tab-btn').forEach(btn => {
-                btn.classList.toggle('active', btn.innerText.includes(cat === 'CAMINHOES' ? 'CAMINHÕES' : cat));
+    function toggleQuickPhrase(phrase) {
+      const state = appState[appState.activeCategory];
+      const idx = state.quickPhrases.indexOf(phrase);
+      if (idx === -1) state.quickPhrases.push(phrase);
+      else state.quickPhrases.splice(idx, 1);
+      renderWorkspace();
+      updateGeneratedOutput();
+    }
+
+    function toggleClause(clause) {
+      const state = appState[appState.activeCategory];
+      const idx = state.clauses.indexOf(clause);
+      if (idx === -1) state.clauses.push(clause);
+      else state.clauses.splice(idx, 1);
+      renderWorkspace();
+      updateGeneratedOutput();
+    }
+
+    function handleFreeTextInput(val) {
+      const state = appState[appState.activeCategory];
+      state.freeText = val.toUpperCase();
+      updateGeneratedOutput();
+    }
+
+    function toggleDepCondition(condKey) {
+      const state = appState[appState.activeCategory];
+      state.depConditions[condKey] = !state.depConditions[condKey];
+      renderWorkspace();
+      updateGeneratedOutput();
+    }
+
+    function handleManualDepChange(val) {
+      const state = appState[appState.activeCategory];
+      state.manualDep = val;
+      // Sincroniza ambos os seletores se existirem na tela
+      const tabSelect = document.getElementById('tab-dep-select');
+      const alertSelect = document.getElementById('alert-dep-select');
+      const outSelect = document.getElementById('output-dep-select');
+      if (tabSelect) tabSelect.value = val;
+      if (alertSelect) alertSelect.value = val;
+      if (outSelect) outSelect.value = val;
+      updateGeneratedOutput();
+    }
+
+    // 5. Lógica de Contagem de Avarias na Lataria (Alerta 3+ ocorrências)
+    function countBodyworkDamages(category) {
+      const state = appState[category];
+      const targetDamages = ['AMASSADO', 'ARRANHADO', 'QUEBRADO'];
+      let count = 0;
+
+      if (category === 'CARROS') {
+        Object.entries(state.selections).forEach(([partKey, damages]) => {
+          const partMeta = CARROS_CONFIG.parts[partKey];
+          if (partMeta && partMeta.group === 'LATARIA') {
+            damages.forEach(d => {
+              if (targetDamages.includes(d)) count++;
             });
-            updateSubTabLabels();
-            renderSubTab();
-        }
-
-        function switchSubTab(sub) {
-            currentSubTab = sub;
-            document.querySelectorAll('.sub-tab-btn').forEach(btn => {
-                const text = btn.innerText;
-                const matches = (sub === 'DEPRECIAÇÃO' && text.includes('DEPRECIAÇÃO')) ||
-                                (sub === 'FAROIS' && text.includes('FARÓIS')) ||
-                                text.includes(sub);
-                btn.classList.toggle('active', matches);
+          }
+        });
+      } else if (category === 'MOTOS') {
+        Object.entries(state.selections).forEach(([partKey, damages]) => {
+          const partMeta = MOTOS_CONFIG.parts[partKey];
+          if (partMeta && partMeta.group === 'LATARIA') {
+            damages.forEach(d => {
+              if (targetDamages.includes(d)) count++;
             });
-            renderSubTab();
-        }
-
-        function formatGrammaticalList(items) {
-            if (!items || items.length === 0) return '';
-            if (items.length === 1) return items[0];
-            if (items.length === 2) return `${items[0]} E ${items[1]}`;
-            return `${items.slice(0, -1).join(', ')} E ${items[items.length - 1]}`;
-        }
-
-        function renderSubTab() {
-            const container = document.getElementById('dynamicContent');
-            container.innerHTML = '';
-
-            if (currentSubTab === 'LUZES') renderLuzes(container);
-            else if (currentSubTab === 'FAROIS') renderFarois(container);
-            else if (currentSubTab === 'RETROVISORES') renderRetrovisores(container);
-            else if (currentSubTab === 'LATARIA') renderLataria(container);
-            else if (currentSubTab === 'LANTERNA') renderLanterna(container);
-            else if (currentSubTab === 'OUTROS') renderOutros(container);
-            else if (currentSubTab === 'DEPRECIAÇÃO') renderDepreciacao(container);
-        }
-
-        // LUZES
-        function renderLuzes(container) {
-            const card = document.createElement('div');
-            card.className = 'card';
-            
-            let options = (currentCategory === 'CARROS' || currentCategory === 'CAMINHOES') 
-                ? ['INJEÇÃO', 'AIRBAG', 'ABS'] 
-                : ['INJEÇÃO', 'ABS', 'BATERIA'];
-
-            let html = `<div class="card-title">💡 LUZES DO PAINEL ACESAS - ${currentCategory === 'CAMINHOES' ? 'CAMINHÕES' : currentCategory}</div><div class="options-grid">`;
-            options.forEach(opt => {
-                const checked = state[currentCategory].LUZES[opt] ? 'checked' : '';
-                html += `
-                    <label class="checkbox-container">
-                        <input type="checkbox" ${checked} onchange="toggleLuzes('${opt}', this.checked)">
-                        ${opt}
-                    </label>
-                `;
+          }
+        });
+      } else if (category === 'CAMINHOES') {
+        // Considera estrutura da cabine e dos implementos sem duplicar
+        Object.entries(state.selections).forEach(([partKey, damages]) => {
+          const isCabLataria = CAMINHOES_CONFIG.cabineParts[partKey]?.group === 'CAB_LATARIA';
+          let isImplPart = false;
+          Object.values(CAMINHOES_CONFIG.implementos).forEach(impl => {
+            if (impl.parts[partKey]) isImplPart = true;
+          });
+          if (isCabLataria || isImplPart) {
+            damages.forEach(d => {
+              if (targetDamages.includes(d)) count++;
             });
-            html += `</div>`;
-            card.innerHTML = html;
-            container.appendChild(card);
+          }
+        });
+      }
+      return count;
+    }
+
+    // 6. Auxiliares de Pluralização e Formatação Gramatical
+    function pluralizeDamage(damage, isFeminine = false) {
+      const map = {
+        'AMASSADO': isFeminine ? 'AMASSADAS' : 'AMASSADOS',
+        'ARRANHADO': isFeminine ? 'ARRANHADAS' : 'ARRANHADOS',
+        'QUEBRADO': isFeminine ? 'QUEBRADAS' : 'QUEBRADOS',
+        'TRINCADO': isFeminine ? 'TRINCADAS' : 'TRINCADOS',
+        'RECUPERADO': isFeminine ? 'RECUPERADAS' : 'RECUPERADOS',
+        'AMARELADO': isFeminine ? 'AMARELADAS' : 'AMARELADOS',
+        'INFILTRAÇÃO': 'COM INFILTRAÇÃO',
+        'PINTURA QUEIMADA': 'COM PINTURA QUEIMADA',
+        'AUSENTE': isFeminine ? 'AUSENTES' : 'AUSENTES',
+        'RASGADO': isFeminine ? 'RASGADAS' : 'RASGADOS',
+        'PONTOS': 'COM PONTOS'
+      };
+      return map[damage] || damage;
+    }
+
+    function singularDamageText(damage) {
+      if (damage === 'INFILTRAÇÃO') return 'COM INFILTRAÇÃO';
+      if (damage === 'PINTURA QUEIMADA') return 'COM PINTURA QUEIMADA';
+      if (damage === 'PONTOS') return 'COM PONTOS';
+      return damage;
+    }
+
+    function formatListWithE(items) {
+      if (items.length === 0) return '';
+      if (items.length === 1) return items[0];
+      if (items.length === 2) return `${items[0]} E ${items[1]}`;
+      return `${items.slice(0, -1).join(', ')} E ${items[items.length - 1]}`;
+    }
+
+    // Processa pares bilaterais (motorista / passageiro ou esquerdo / direito)
+    function processBilateralPair(selections, keyA, keyB, dualLabel, isFeminine, labelA, labelB) {
+      const selA = selections[keyA] || [];
+      const selB = selections[keyB] || [];
+      const common = selA.filter(d => selB.includes(d));
+      const onlyA = selA.filter(d => !common.includes(d));
+      const onlyB = selB.filter(d => !common.includes(d));
+      const out = [];
+
+      common.forEach(d => {
+        out.push(`${dualLabel} ${pluralizeDamage(d, isFeminine)}`);
+      });
+      onlyA.forEach(d => {
+        out.push(`${labelA} ${singularDamageText(d)}`);
+      });
+      onlyB.forEach(d => {
+        out.push(`${labelB} ${singularDamageText(d)}`);
+      });
+      return out;
+    }
+
+    // Agrupamento de lataria por tipo de avaria (com suporte bilateral interno)
+    function groupBodyworkItems(selections, partsMap, bilateralPairs = []) {
+      const byDamage = {}; // { AMASSADO: ['CAPÔ', 'PORTA...'] }
+      const handledKeys = new Set();
+
+      // Primeiro verifica pares bilaterais de lataria
+      bilateralPairs.forEach(pair => {
+        const selA = selections[pair.keyA] || [];
+        const selB = selections[pair.keyB] || [];
+        const common = selA.filter(d => selB.includes(d));
+        const onlyA = selA.filter(d => !common.includes(d));
+        const onlyB = selB.filter(d => !common.includes(d));
+
+        common.forEach(d => {
+          if (!byDamage[d]) byDamage[d] = [];
+          byDamage[d].push(pair.dualName);
+        });
+        onlyA.forEach(d => {
+          if (!byDamage[d]) byDamage[d] = [];
+          byDamage[d].push(partsMap[pair.keyA].label);
+        });
+        onlyB.forEach(d => {
+          if (!byDamage[d]) byDamage[d] = [];
+          byDamage[d].push(partsMap[pair.keyB].label);
+        });
+        handledKeys.add(pair.keyA);
+        handledKeys.add(pair.keyB);
+      });
+
+      // Demais peças individuais
+      Object.entries(partsMap).forEach(([key, meta]) => {
+        if (handledKeys.has(key)) return;
+        const damages = selections[key] || [];
+        damages.forEach(d => {
+          if (!byDamage[d]) byDamage[d] = [];
+          byDamage[d].push(meta.label);
+        });
+      });
+
+      return byDamage;
+    }
+
+    // 7. Gerador de Texto por Categoria
+    function buildCarrosText() {
+      const state = appState.CARROS;
+      const sel = state.selections;
+      const segments = [];
+      let hasAnyDamage = false;
+
+      // 1. Luzes do painel
+      if (state.panelLights.length > 0) {
+        segments.push(`LUZES DO PAINEL ACESAS: ${formatListWithE(state.panelLights)}.`);
+      }
+
+      // 2. Pequenos Reparos Consolidados
+      const peqReparos = [];
+      peqReparos.push(...processBilateralPair(sel, 'FAROL_MOT', 'FAROL_PAS', 'FARÓIS AMBOS OS LADOS', false, 'FAROL LADO MOTORISTA', 'FAROL LADO PASSAGEIRO'));
+      peqReparos.push(...processBilateralPair(sel, 'MILHA_MOT', 'MILHA_PAS', 'MILHAS AMBOS OS LADOS', true, 'MILHA LADO MOTORISTA', 'MILHA LADO PASSAGEIRO'));
+
+      (sel.PARABRISA || []).forEach(d => {
+        peqReparos.push(`PARABRISA ${singularDamageText(d)}`);
+      });
+
+      peqReparos.push(...processBilateralPair(sel, 'CAPA_RET_MOT', 'CAPA_RET_PAS', 'CAPAS RETROVISORES AMBOS OS LADOS', true, 'CAPA DO RETROVISOR LADO MOTORISTA', 'CAPA DO RETROVISOR LADO PASSAGEIRO'));
+      peqReparos.push(...processBilateralPair(sel, 'ESP_RET_MOT', 'ESP_RET_PAS', 'ESPELHOS RETROVISORES AMBOS OS LADOS', false, 'ESPELHO DO RETROVISOR LADO MOTORISTA', 'ESPELHO DO RETROVISOR LADO PASSAGEIRO'));
+      peqReparos.push(...processBilateralPair(sel, 'LANT_MOT', 'LANT_PAS', 'LANTERNAS AMBOS OS LADOS', true, 'LANTERNA LADO MOTORISTA', 'LANTERNA LADO PASSAGEIRO'));
+      peqReparos.push(...processBilateralPair(sel, 'REFL_MOT', 'REFL_PAS', 'REFLEXIVOS AMBOS OS LADOS', false, 'REFLEXIVO LADO MOTORISTA', 'REFLEXIVO LADO PASSAGEIRO'));
+
+      if (peqReparos.length > 0) {
+        hasAnyDamage = true;
+        segments.push(`SEM DIREITO A PEQUENOS REPAROS: ${peqReparos.join('; ')}.`);
+      }
+
+      // 3. Grades (com agrupamento quando avaria igual)
+      const gSup = sel.GRADE_SUP || [];
+      const gInf = sel.GRADE_INF || [];
+      const commonGrades = gSup.filter(d => gInf.includes(d) && !d.startsWith('SEM GRADE'));
+      const onlyGSup = gSup.filter(d => !commonGrades.includes(d));
+      const onlyGInf = gInf.filter(d => !commonGrades.includes(d));
+
+      commonGrades.forEach(d => {
+        hasAnyDamage = true;
+        segments.push(`GRADES SUPERIOR E INFERIOR ${pluralizeDamage(d, true)}.`);
+      });
+      onlyGSup.forEach(d => {
+        hasAnyDamage = true;
+        if (d === 'SEM GRADE SUPERIOR') segments.push('SEM GRADE SUPERIOR.');
+        else segments.push(`GRADE SUPERIOR ${singularDamageText(d)}.`);
+      });
+      onlyGInf.forEach(d => {
+        hasAnyDamage = true;
+        if (d === 'SEM GRADE INFERIOR') segments.push('SEM GRADE INFERIOR.');
+        else segments.push(`GRADE INFERIOR ${singularDamageText(d)}.`);
+      });
+
+      // 4. Agrupamento Geral de Lataria (Frente + Laterais + Traseira + Teto)
+      const latariaParts = {};
+      Object.entries(CARROS_CONFIG.parts).forEach(([k, v]) => {
+        if (v.group === 'LATARIA') latariaParts[k] = v;
+      });
+      const carroBilateralLataria = [
+        { keyA: 'PLAMA_DIANT_MOT', keyB: 'PLAMA_DIANT_PAS', dualName: 'PARALAMAS DIANTEIROS AMBOS OS LADOS' },
+        { keyA: 'PORTA_DIANT_MOT', keyB: 'PORTA_DIANT_PAS', dualName: 'PORTAS DIANTEIRAS AMBOS OS LADOS' },
+        { keyA: 'PORTA_TRAS_MOT', keyB: 'PORTA_TRAS_PAS', dualName: 'PORTAS TRASEIRAS AMBOS OS LADOS' },
+        { keyA: 'PLAMA_TRAS_MOT', keyB: 'PLAMA_TRAS_PAS', dualName: 'PARALAMAS TRASEIROS AMBOS OS LADOS' },
+        { keyA: 'LAT_COMP_MOT', keyB: 'LAT_COMP_PAS', dualName: 'LATERAIS COMPLETAS AMBOS OS LADOS' }
+      ];
+
+      const groupedLataria = groupBodyworkItems(sel, latariaParts, carroBilateralLataria);
+      const damageHeaders = {
+        'AMASSADO': 'AMASSADOS',
+        'ARRANHADO': 'ARRANHÕES',
+        'PINTURA QUEIMADA': 'PINTURA QUEIMADA'
+      };
+
+      ['AMASSADO', 'ARRANHADO', 'PINTURA QUEIMADA'].forEach(dmg => {
+        const items = groupedLataria[dmg];
+        if (items && items.length > 0) {
+          hasAnyDamage = true;
+          segments.push(`${damageHeaders[dmg]}: ${formatListWithE(items)}.`);
         }
+      });
 
-        function toggleLuzes(opt, val) {
-            state[currentCategory].LUZES[opt] = val;
-            updateLuzesText();
+      return { segments, hasAnyDamage };
+    }
+
+    function buildMotosText() {
+      const state = appState.MOTOS;
+      const sel = state.selections;
+      const segments = [];
+      let hasAnyDamage = false;
+
+      if (state.panelLights.length > 0) {
+        segments.push(`LUZES DO PAINEL ACESAS: ${formatListWithE(state.panelLights)}.`);
+      }
+
+      const peqReparos = [];
+      (sel.FAROL_PRINC || []).forEach(d => peqReparos.push(`FAROL PRINCIPAL ${singularDamageText(d)}`));
+      peqReparos.push(...processBilateralPair(sel, 'SETA_DIANT_ESQ', 'SETA_DIANT_DIR', 'SETAS DIANTEIRAS AMBOS OS LADOS', true, 'SETA LADO ESQUERDO', 'SETA LADO DIREITO'));
+      peqReparos.push(...processBilateralPair(sel, 'RETROV_ESQ', 'RETROV_DIR', 'RETROVISORES AMBOS OS LADOS', false, 'RETROVISOR LADO ESQUERDO', 'RETROVISOR LADO DIREITO'));
+      (sel.LANT_TRAS || []).forEach(d => peqReparos.push(`LANTERNA TRASEIRA ${singularDamageText(d)}`));
+      peqReparos.push(...processBilateralPair(sel, 'SETA_TRAS_ESQ', 'SETA_TRAS_DIR', 'SETAS TRASEIRAS AMBOS OS LADOS', true, 'SETA TRASEIRA LADO ESQUERDO', 'SETA TRASEIRA LADO DIREITO'));
+
+      if (peqReparos.length > 0) {
+        hasAnyDamage = true;
+        segments.push(`SEM DIREITO A PEQUENOS REPAROS: ${peqReparos.join('; ')}.`);
+      }
+
+      const latariaParts = {};
+      Object.entries(MOTOS_CONFIG.parts).forEach(([k, v]) => {
+        if (v.group === 'LATARIA') latariaParts[k] = v;
+      });
+      const motoPairs = [
+        { keyA: 'CARENAGEM_ESQ', keyB: 'CARENAGEM_DIR', dualName: 'CARENAGENS AMBOS OS LADOS' }
+      ];
+      const grouped = groupBodyworkItems(sel, latariaParts, motoPairs);
+      const headers = {
+        'AMASSADO': 'AMASSADOS',
+        'ARRANHADO': 'ARRANHÕES',
+        'QUEBRADO': 'QUEBRADOS',
+        'TRINCADO': 'TRINCADOS',
+        'PINTURA QUEIMADA': 'PINTURA QUEIMADA'
+      };
+      Object.keys(headers).forEach(dmg => {
+        if (grouped[dmg] && grouped[dmg].length > 0) {
+          hasAnyDamage = true;
+          segments.push(`${headers[dmg]}: ${formatListWithE(grouped[dmg])}.`);
         }
+      });
 
-        function updateLuzesText() {
-            const selected = Object.keys(state[currentCategory].LUZES).filter(k => state[currentCategory].LUZES[k]);
-            if (selected.length > 0) {
-                const listText = formatGrammaticalList(selected);
-                generatedTexts[currentCategory].LUZES = `LUZES DO PAINEL ACESAS: ${listText}.`;
-            } else {
-                generatedTexts[currentCategory].LUZES = '';
-            }
-            updateGlobalOutput();
+      return { segments, hasAnyDamage };
+    }
+
+    function buildCaminhoesText() {
+      const state = appState.CAMINHOES;
+      const sel = state.selections;
+      const segments = [];
+      let hasAnyDamage = false;
+
+      // 1. Luzes do painel
+      if (state.panelLights.length > 0) {
+        segments.push(`LUZES DO PAINEL ACESAS: ${formatListWithE(state.panelLights)}.`);
+      }
+
+      // 2. Pequenos Reparos Globais (Faróis, Milhas, Para-brisa, Retrovisores Cabine, Lanternas)
+      const peqReparos = [];
+      peqReparos.push(...processBilateralPair(sel, 'CAB_FAROL_MOT', 'CAB_FAROL_PAS', 'FARÓIS AMBOS OS LADOS', false, 'FAROL LADO MOTORISTA', 'FAROL LADO PASSAGEIRO'));
+      peqReparos.push(...processBilateralPair(sel, 'CAB_MILHA_MOT', 'CAB_MILHA_PAS', 'MILHAS AMBOS OS LADOS', true, 'FAROL DE MILHA LADO MOTORISTA', 'FAROL DE MILHA LADO PASSAGEIRO'));
+      (sel.CAB_PARABRISA || []).forEach(d => peqReparos.push(`PARA-BRISA ${singularDamageText(d)}`));
+      peqReparos.push(...processBilateralPair(sel, 'CAB_CAPA_RET_MOT', 'CAB_CAPA_RET_PAS', 'CAPAS RETROVISORES AMBOS OS LADOS', true, 'CAPA DO RETROVISOR LADO MOTORISTA', 'CAPA DO RETROVISOR LADO PASSAGEIRO'));
+      peqReparos.push(...processBilateralPair(sel, 'CAB_ESP_RET_MOT', 'CAB_ESP_RET_PAS', 'ESPELHOS RETROVISORES AMBOS OS LADOS', false, 'ESPELHO DO RETROVISOR LADO MOTORISTA', 'ESPELHO DO RETROVISOR LADO PASSAGEIRO'));
+      peqReparos.push(...processBilateralPair(sel, 'CAB_LANT_MOT', 'CAB_LANT_PAS', 'LANTERNAS AMBOS OS LADOS', true, 'LANTERNA LADO MOTORISTA', 'LANTERNA LADO PASSAGEIRO'));
+
+      if (peqReparos.length > 0) {
+        hasAnyDamage = true;
+        segments.push(`SEM DIREITO A PEQUENOS REPAROS: ${peqReparos.join('; ')}.`);
+      }
+
+      // 3. Avarias na CABINE (separadas do implemento)
+      const cabLatariaParts = {};
+      Object.entries(CAMINHOES_CONFIG.cabineParts).forEach(([k, v]) => {
+        if (v.group === 'CAB_LATARIA') cabLatariaParts[k] = v;
+      });
+      const cabPairs = [
+        { keyA: 'CAB_PLAMA_DIANT_MOT', keyB: 'CAB_PLAMA_DIANT_PAS', dualName: 'PARA-LAMAS DIANTEIROS AMBOS OS LADOS' },
+        { keyA: 'CAB_PLAMA_TRAS_MOT', keyB: 'CAB_PLAMA_TRAS_PAS', dualName: 'PARA-LAMAS TRASEIROS AMBOS OS LADOS' },
+        { keyA: 'CAB_PORTA_MOT', keyB: 'CAB_PORTA_PAS', dualName: 'PORTAS AMBOS OS LADOS' },
+        { keyA: 'CAB_LAT_MOT', keyB: 'CAB_LAT_PAS', dualName: 'LATERAIS DA CABINE AMBOS OS LADOS' }
+      ];
+      const groupedCab = groupBodyworkItems(sel, cabLatariaParts, cabPairs);
+      const cabHeaders = {
+        'AMASSADO': 'AMASSADOS NA CABINE',
+        'ARRANHADO': 'ARRANHÕES NA CABINE',
+        'QUEBRADO': 'QUEBRADOS NA CABINE',
+        'TRINCADO': 'TRINCADOS NA CABINE',
+        'PINTURA QUEIMADA': 'PINTURA QUEIMADA NA CABINE',
+        'AUSENTE': 'AUSENTES NA CABINE'
+      };
+      Object.keys(cabHeaders).forEach(dmg => {
+        if (groupedCab[dmg] && groupedCab[dmg].length > 0) {
+          hasAnyDamage = true;
+          segments.push(`${cabHeaders[dmg]}: ${formatListWithE(groupedCab[dmg])}.`);
         }
+      });
 
-        // FARÓIS E PARABRISA
-        function renderFarois(container) {
-            const card = document.createElement('div');
-            card.className = 'card';
+      // 4. Avarias no IMPLEMENTO (consolidadas separadamente da cabine)
+      const implPairsByType = {
+        BAU: [
+          { keyA: 'BAU_CHAPA_MOT', keyB: 'BAU_CHAPA_PAS', dualName: 'CHAPAS LATERAIS DO BAÚ AMBOS OS LADOS' }
+        ],
+        SIDER: [
+          { keyA: 'SID_LONA_MOT', keyB: 'SID_LONA_PAS', dualName: 'LONAS LATERAIS DO SIDER AMBOS OS LADOS' },
+          { keyA: 'SID_EST_MOT', keyB: 'SID_EST_PAS', dualName: 'ESTRUTURAS LATERAIS DO SIDER AMBOS OS LADOS' }
+        ],
+        TANQUE: [
+          { keyA: 'TNQ_LAT_MOT', keyB: 'TNQ_LAT_PAS', dualName: 'LATERAIS DO TANQUE AMBOS OS LADOS' }
+        ],
+        BASCULANTE: [
+          { keyA: 'BSC_LAT_MOT', keyB: 'BSC_LAT_PAS', dualName: 'LATERAIS DA CAÇAMBA AMBOS OS LADOS' }
+        ],
+        OUTROS_IMPL: [
+          { keyA: 'OUT_LAT_MOT', keyB: 'OUT_LAT_PAS', dualName: 'LATERAIS DO IMPLEMENTO AMBOS OS LADOS' }
+        ]
+      };
 
-            const avarias = ['TRINCADO', 'RECUPERADO', 'QUEBRADO', 'ARRANHADO'];
+      const implHeaders = {
+        'AMASSADO': 'AMASSADOS NO IMPLEMENTO',
+        'ARRANHADO': 'ARRANHÕES NO IMPLEMENTO',
+        'QUEBRADO': 'QUEBRADOS NO IMPLEMENTO',
+        'TRINCADO': 'TRINCADOS NO IMPLEMENTO',
+        'PINTURA QUEIMADA': 'PINTURA QUEIMADA NO IMPLEMENTO',
+        'RASGADO': 'RASGADOS NO IMPLEMENTO',
+        'AUSENTE': 'AUSENTES NO IMPLEMENTO'
+      };
 
-            if (currentCategory === 'CARROS' || currentCategory === 'CAMINHOES') {
-                const pecas = [
-                    { id: 'MOTORISTA', label: 'FAROL LADO MOTORISTA' },
-                    { id: 'PASSAGEIRO', label: 'FAROL LADO PASSAGEIRO' },
-                    { id: 'MILHA_MOTORISTA', label: 'MILHA LADO MOTORISTA' },
-                    { id: 'MILHA_PASSAGEIRO', label: 'MILHA LADO PASSAGEIRO' },
-                    { id: 'PARABRISA', label: 'PARABRISA' }
-                ];
+      Object.entries(CAMINHOES_CONFIG.implementos).forEach(([implKey, implDef]) => {
+        const groupedImpl = groupBodyworkItems(sel, implDef.parts, implPairsByType[implKey] || []);
+        Object.keys(implHeaders).forEach(dmg => {
+          if (groupedImpl[dmg] && groupedImpl[dmg].length > 0) {
+            hasAnyDamage = true;
+            segments.push(`${implHeaders[dmg]} (${implDef.title}): ${formatListWithE(groupedImpl[dmg])}.`);
+          }
+        });
+      });
 
-                let html = `<div class="card-title">🔦 FARÓIS E PARABRISA - ${currentCategory === 'CAMINHOES' ? 'CAMINHÕES' : currentCategory}</div>
-                    <div class="matrix-table-wrapper">
-                    <table class="matrix-table">
-                        <thead>
-                            <tr>
-                                <th style="text-align:left;">PEÇA</th>
-                                ${avarias.map(av => `<th>${av}</th>`).join('')}
-                            </tr>
-                        </thead>
-                        <tbody>`;
+      return { segments, hasAnyDamage };
+    }
 
-                pecas.forEach(peca => {
-                    html += `<tr><td class="row-header">${peca.label}</td>`;
-                    avarias.forEach(av => {
-                        if (peca.id === 'PARABRISA' && (av === 'RECUPERADO' || av === 'QUEBRADO')) {
-                            html += `<td style="color:#555366; font-size:11px;">—</td>`;
-                            return;
-                        }
+    // 8. Consolidação Final de Outros, Depreciação e Cobertura
+    function updateGeneratedOutput() {
+      const cat = appState.activeCategory;
+      const state = appState[cat];
 
-                        const key = `${av}_${peca.id}`;
-                        const checked = state[currentCategory].FAROIS[key] ? 'checked' : '';
-                        html += `<td>
-                            <label class="checkbox-container" style="justify-content:center;">
-                                <input type="checkbox" ${checked} onchange="toggleFarois('${key}', this.checked)">
-                            </label>
-                        </td>`;
-                    });
-                    html += `</tr>`;
-                });
+      // Atualiza alerta de 3+ avarias
+      const damageCount = countBodyworkDamages(cat);
+      const showAlert = damageCount >= 3;
+      const outAlert = document.getElementById('output-alert-banner');
+      const tabAlert = document.getElementById('tab-alert-banner');
+      if (outAlert) {
+        outAlert.classList.toggle('visible', showAlert);
+        const cntEl = document.getElementById('output-damage-count');
+        if (cntEl) cntEl.textContent = damageCount;
+        const outSel = document.getElementById('output-dep-select');
+        if (outSel) outSel.value = state.manualDep;
+      }
+      if (tabAlert) {
+        tabAlert.classList.toggle('visible', showAlert);
+        const tabCnt = document.getElementById('tab-damage-count');
+        if (tabCnt) tabCnt.textContent = damageCount;
+        const tabSel = document.getElementById('alert-dep-select');
+        if (tabSel) tabSel.value = state.manualDep;
+      }
 
-                html += `</tbody></table></div>`;
-                card.innerHTML = html;
-                container.appendChild(card);
-            } else {
-                const pecas = [
-                    { id: 'PRINCIPAL', label: 'FAROL PRINCIPAL' },
-                    { id: 'SETA_ESQUERDO', label: 'SETA LADO ESQUERDO' },
-                    { id: 'SETA_DIREITO', label: 'SETA LADO DIREITO' }
-                ];
+      // Gera segmentos específicos do módulo
+      let moduleResult;
+      if (cat === 'CARROS') moduleResult = buildCarrosText();
+      else if (cat === 'MOTOS') moduleResult = buildMotosText();
+      else moduleResult = buildCaminhoesText();
 
-                let html = `<div class="card-title">🔦 FARÓIS - ${currentCategory}</div>
-                    <div class="matrix-table-wrapper">
-                    <table class="matrix-table">
-                        <thead>
-                            <tr>
-                                <th style="text-align:left;">PEÇA</th>
-                                ${avarias.map(av => `<th>${av}</th>`).join('')}
-                            </tr>
-                        </thead>
-                        <tbody>`;
+      const allSegments = [...moduleResult.segments];
+      let hasAnyDamage = moduleResult.hasAnyDamage;
 
-                pecas.forEach(peca => {
-                    html += `<tr><td class="row-header">${peca.label}</td>`;
-                    avarias.forEach(av => {
-                        const key = `${av}_${peca.id}`;
-                        const checked = state[currentCategory].FAROIS[key] ? 'checked' : '';
-                        html += `<td>
-                            <label class="checkbox-container" style="justify-content:center;">
-                                <input type="checkbox" ${checked} onchange="toggleFarois('${key}', this.checked)">
-                            </label>
-                        </td>`;
-                    });
-                    html += `</tr>`;
-                });
+      // 5. OUTROS e Cláusulas
+      if (state.quickPhrases.length > 0) {
+        hasAnyDamage = true;
+        // Combinação gramatical limpa sem pontos duplicados
+        const cleanedPhrases = state.quickPhrases.map(p => p.replace(/\.$/, ''));
+        allSegments.push(`${formatListWithE(cleanedPhrases)}.`);
+      }
 
-                html += `</tbody></table></div>`;
-                card.innerHTML = html;
-                container.appendChild(card);
-            }
+      state.clauses.forEach(cl => {
+        allSegments.push(cl);
+      });
+
+      if (state.freeText && state.freeText.trim().length > 0) {
+        hasAnyDamage = true;
+        let ft = state.freeText.trim().toUpperCase();
+        if (!ft.endsWith('.')) ft += '.';
+        allSegments.push(ft);
+      }
+
+      // 6. DEPRECIAÇÃO
+      const depReasons = [];
+      let minPercent = null;
+
+      if (state.depConditions.sinistro) {
+        depReasons.push('RECUPERADO DE SINISTRO');
+        minPercent = minPercent === null ? 70 : Math.min(minPercent, 70);
+      }
+      if (state.depConditions.leilao) {
+        depReasons.push('LEILÃO');
+        minPercent = minPercent === null ? 70 : Math.min(minPercent, 70);
+      }
+      if (state.depConditions.chassi) {
+        depReasons.push('CHASSI REMARCADO');
+        minPercent = minPercent === null ? 80 : Math.min(minPercent, 80);
+      }
+
+      if (depReasons.length > 0) {
+        // Se também houver percentual manual menor que o automático, prevalece o menor
+        if (state.manualDep !== 'SEM DEPRECIAÇÃO') {
+          const manualNum = parseInt(state.manualDep, 10);
+          if (!isNaN(manualNum)) {
+            minPercent = Math.min(minPercent, manualNum);
+          }
         }
+        allSegments.push(`VEÍCULO ${formatListWithE(depReasons)}, INDENIZAÇÃO DE ${minPercent}% DA TABELA FIPE CONFORME DEPRECIAÇÃO.`);
+      } else if (state.manualDep !== 'SEM DEPRECIAÇÃO') {
+        allSegments.push(`VEÍCULO COM AVARIAS, INDENIZAÇÃO DE ${state.manualDep} DA TABELA FIPE CONFORME DEPRECIAÇÃO.`);
+      }
 
-        function toggleFarois(key, val) {
-            state[currentCategory].FAROIS[key] = val;
-            updateFaroisText();
+      // 7. Frase Final de Cobertura (uma única vez)
+      if (hasAnyDamage) {
+        allSegments.push('LOCAIS AVARIADOS SEM COBERTURA EM CASO DE EVENTO.');
+      }
+
+      // Monta parágrafo contínuo abaixo do cabeçalho LIBERADO COM OBS.
+      const header = 'LIBERADO COM OBS.';
+      if (allSegments.length === 0) {
+        document.getElementById('generated-output').textContent = header;
+        return;
+      }
+
+      const continuousBody = applyOfficialAbbreviations(allSegments.join(' ').replace(/\s+/g, ' ').trim());
+      document.getElementById('generated-output').textContent = `${header}\n${continuousBody}`;
+    }
+
+    // 9. Renderização da Interface por Categoria e Subaba
+    function countSubtabSelections(category, subtabId) {
+      const state = appState[category];
+      let count = 0;
+
+      if (subtabId === 'PAINEL') return state.panelLights.length;
+      if (subtabId === 'OUTROS') return state.quickPhrases.length + state.clauses.length + (state.freeText.trim() ? 1 : 0);
+      if (subtabId === 'DEPRECIACAO') {
+        let c = 0;
+        if (state.depConditions.sinistro) c++;
+        if (state.depConditions.leilao) c++;
+        if (state.depConditions.chassi) c++;
+        if (state.manualDep !== 'SEM DEPRECIAÇÃO') c++;
+        return c;
+      }
+
+      if (category === 'CARROS') {
+        Object.entries(CARROS_CONFIG.parts).forEach(([k, v]) => {
+          if (v.tab === subtabId && state.selections[k]) count += state.selections[k].length;
+        });
+      } else if (category === 'MOTOS' && subtabId === 'GERAL') {
+        count += state.panelLights.length;
+        Object.keys(MOTOS_CONFIG.parts).forEach(k => {
+          if (state.selections[k]) count += state.selections[k].length;
+        });
+      } else if (category === 'CAMINHOES') {
+        if (subtabId === 'CABINE') {
+          count += state.panelLights.length;
+          Object.keys(CAMINHOES_CONFIG.cabineParts).forEach(k => {
+            if (state.selections[k]) count += state.selections[k].length;
+          });
+        } else if (CAMINHOES_CONFIG.implementos[subtabId]) {
+          Object.keys(CAMINHOES_CONFIG.implementos[subtabId].parts).forEach(k => {
+            if (state.selections[k]) count += state.selections[k].length;
+          });
         }
-
-        function getFaroisOccurrences(cat) {
-            const faroisState = state[cat].FAROIS;
-            const activeKeys = Object.keys(faroisState).filter(k => faroisState[k]);
-            if (activeKeys.length === 0) return [];
-
-            let occurrences = [];
-            const avarias = ['TRINCADO', 'RECUPERADO', 'QUEBRADO', 'ARRANHADO'];
-
-            if (cat === 'CARROS' || cat === 'CAMINHOES') {
-                avarias.forEach(av => {
-                    const hasMot = faroisState[`${av}_MOTORISTA`];
-                    const hasPas = faroisState[`${av}_PASSAGEIRO`];
-                    const hasMilhaMot = faroisState[`${av}_MILHA_MOTORISTA`];
-                    const hasMilhaPas = faroisState[`${av}_MILHA_PASSAGEIRO`];
-                    const hasParabrisa = faroisState[`${av}_PARABRISA`];
-
-                    let itemsForAv = [];
-                    if (hasMot && hasPas) itemsForAv.push('FAROL EM AMBOS OS LADOS');
-                    else {
-                        if (hasMot) itemsForAv.push('FAROL LADO MOTORISTA');
-                        if (hasPas) itemsForAv.push('FAROL LADO PASSAGEIRO');
-                    }
-
-                    if (hasMilhaMot && hasMilhaPas) itemsForAv.push('MILHA EM AMBOS OS LADOS');
-                    else {
-                        if (hasMilhaMot) itemsForAv.push('MILHA LADO MOTORISTA');
-                        if (hasMilhaPas) itemsForAv.push('MILHA LADO PASSAGEIRO');
-                    }
-
-                    if (hasParabrisa) {
-                        itemsForAv.push('PARABRISA');
-                    }
-
-                    if (itemsForAv.length > 0) {
-                        occurrences.push(`${av} (${formatGrammaticalList(itemsForAv)})`);
-                    }
-                });
-            } else if (cat === 'MOTOS') {
-                avarias.forEach(av => {
-                    const hasPrin = faroisState[`${av}_PRINCIPAL`];
-                    const hasSetaEsq = faroisState[`${av}_SETA_ESQUERDO`];
-                    const hasSetaDir = faroisState[`${av}_SETA_DIREITO`];
-
-                    let itemsForAv = [];
-                    if (hasPrin) itemsForAv.push('FAROL PRINCIPAL');
-
-                    if (hasSetaEsq && hasSetaDir) itemsForAv.push('SETAS DIANTEIRAS EM AMBOS OS LADOS');
-                    else {
-                        if (hasSetaEsq) itemsForAv.push('SETA DIANTEIRA LADO ESQUERDO');
-                        if (hasSetaDir) itemsForAv.push('SETA DIANTEIRA LADO DIREITO');
-                    }
-
-                    if (itemsForAv.length > 0) {
-                        occurrences.push(`${av} (${formatGrammaticalList(itemsForAv)})`);
-                    }
-                });
-            }
-            return occurrences;
-        }
-
-        function updateFaroisText() {
-            const occurrences = getFaroisOccurrences(currentCategory);
-            if (occurrences.length > 0) {
-                generatedTexts[currentCategory].FAROIS = `SEM DIREITO A PEQUENOS REPAROS (${occurrences.join('; ')}).\nLOCAIS AVARIADOS SEM COBERTURA EM CASO DE EVENTO.`;
-            } else {
-                generatedTexts[currentCategory].FAROIS = '';
-            }
-            updateGlobalOutput();
-        }
-
-        // RETROVISORES
-        function renderRetrovisores(container) {
-            const card = document.createElement('div');
-            card.className = 'card';
-
-            const avarias = ['TRINCADO', 'QUEBRADO', 'ARRANHADO', 'AUSENTE'];
-            let colunas = [];
-
-            if (currentCategory === 'CARROS' || currentCategory === 'CAMINHOES') {
-                colunas = [
-                    { id: 'CAPA_MOTORISTA', label: 'CAPA LADO MOTORISTA' },
-                    { id: 'CAPA_PASSAGEIRO', label: 'CAPA LADO PASSAGEIRO' },
-                    { id: 'ESPELHO_MOTORISTA', label: 'ESPELHO LADO MOTORISTA' },
-                    { id: 'ESPELHO_PASSAGEIRO', label: 'ESPELHO LADO PASSAGEIRO' }
-                ];
-            } else {
-                colunas = [
-                    { id: 'RETRO_ESQUERDO', label: 'RETROVISOR LADO ESQUERDO' },
-                    { id: 'RETRO_DIREITO', label: 'RETROVISOR LADO DIREITO' }
-                ];
-            }
-
-            let html = `<div class="card-title">🪞 RETROVISORES - ${currentCategory === 'CAMINHOES' ? 'CAMINHÕES' : currentCategory}</div>
-                <div class="matrix-table-wrapper">
-                <table class="matrix-table">
-                    <thead>
-                        <tr>
-                            <th>AVARIA</th>
-                            ${colunas.map(c => `<th>${c.label}</th>`).join('')}
-                        </tr>
-                    </thead>
-                    <tbody>`;
-
-            avarias.forEach(av => {
-                html += `<tr><td class="row-header">${av}</td>`;
-                colunas.forEach(col => {
-                    const key = `${av}_${col.id}`;
-                    const checked = state[currentCategory].RETROVISORES[key] ? 'checked' : '';
-                    html += `<td>
-                        <label class="checkbox-container" style="justify-content:center;">
-                            <input type="checkbox" ${checked} onchange="toggleRetrovisores('${key}', this.checked)">
-                        </label>
-                    </td>`;
-                });
-                html += `</tr>`;
-            });
-
-            html += `</tbody></table></div>`;
-            card.innerHTML = html;
-            container.appendChild(card);
-        }
-
-        function toggleRetrovisores(key, val) {
-            state[currentCategory].RETROVISORES[key] = val;
-            updateRetrovisoresText();
-        }
-
-        function getRetrovisoresOccurrences(cat) {
-            const retroState = state[cat].RETROVISORES;
-            const activeKeys = Object.keys(retroState).filter(k => retroState[k]);
-            if (activeKeys.length === 0) return [];
-
-            let occurrences = [];
-            const avarias = ['TRINCADO', 'QUEBRADO', 'ARRANHADO', 'AUSENTE'];
-
-            if (cat === 'CARROS' || cat === 'CAMINHOES') {
-                avarias.forEach(av => {
-                    const hasCapaMot = retroState[`${av}_CAPA_MOTORISTA`];
-                    const hasCapaPas = retroState[`${av}_CAPA_PASSAGEIRO`];
-                    const hasEspMot = retroState[`${av}_ESPELHO_MOTORISTA`];
-                    const hasEspPas = retroState[`${av}_ESPELHO_PASSAGEIRO`];
-
-                    let itemsForAv = [];
-                    if (hasCapaMot && hasCapaPas) itemsForAv.push('CAPA RETROVISOR EM AMBOS OS LADOS');
-                    else {
-                        if (hasCapaMot) itemsForAv.push('CAPA RETROVISOR LADO MOTORISTA');
-                        if (hasCapaPas) itemsForAv.push('CAPA RETROVISOR LADO PASSAGEIRO');
-                    }
-
-                    if (hasEspMot && hasEspPas) itemsForAv.push('ESPELHO RETROVISOR EM AMBOS OS LADOS');
-                    else {
-                        if (hasEspMot) itemsForAv.push('ESPELHO RETROVISOR LADO MOTORISTA');
-                        if (hasEspPas) itemsForAv.push('ESPELHO RETROVISOR LADO PASSAGEIRO');
-                    }
-
-                    if (itemsForAv.length > 0) {
-                        occurrences.push(`${av} (${formatGrammaticalList(itemsForAv)})`);
-                    }
-                });
-            } else if (cat === 'MOTOS') {
-                avarias.forEach(av => {
-                    const hasEsq = retroState[`${av}_RETRO_ESQUERDO`];
-                    const hasDir = retroState[`${av}_RETRO_DIREITO`];
-
-                    let itemsForAv = [];
-                    if (hasEsq && hasDir) itemsForAv.push('RETROVISORES EM AMBOS OS LADOS');
-                    else {
-                        if (hasEsq) itemsForAv.push('RETROVISOR LADO ESQUERDO');
-                        if (hasDir) itemsForAv.push('RETROVISOR LADO DIREITO');
-                    }
-
-                    if (itemsForAv.length > 0) {
-                        occurrences.push(`${av} (${formatGrammaticalList(itemsForAv)})`);
-                    }
-                });
-            }
-            return occurrences;
-        }
-
-        function updateRetrovisoresText() {
-            const occurrences = getRetrovisoresOccurrences(currentCategory);
-            if (occurrences.length > 0) {
-                generatedTexts[currentCategory].RETROVISORES = `SEM DIREITO A PEQUENOS REPAROS (${occurrences.join('; ')}).\nLOCAIS AVARIADOS SEM COBERTURA EM CASO DE EVENTO.`;
-            } else {
-                generatedTexts[currentCategory].RETROVISORES = '';
-            }
-            updateGlobalOutput();
-        }
-
-        // LATARIA
-        function getLatariaStructureForCat(cat) {
-            if (cat === 'CARROS') {
-                return [
-                    { group: 'PARTE DIANTEIRA', pieces: [
-                        { id: 'capo', label: 'Capô', textName: 'CAPÔ' },
-                        { id: 'parachoque_dian', label: 'Para-choque dianteiro', textName: 'PARA-CHOQUE DIANTEIRO' },
-                        { id: 'paralama_dian_esq', label: 'Para-lama dianteiro esquerdo', textName: 'PARA-LAMA DIANTEIRO LADO MOTORISTA' },
-                        { id: 'paralama_dian_dir', label: 'Para-lama dianteiro direito', textName: 'PARA-LAMA DIANTEIRO LADO PASSAGEIRO' }
-                    ]},
-                    { group: 'LADO MOTORISTA (ESQUERDO)', pieces: [
-                        { id: 'porta_dian_esq', label: 'Porta dianteira esquerda', textName: 'PORTA DIANTEIRA LADO MOTORISTA' },
-                        { id: 'porta_tras_esq', label: 'Porta traseira esquerda', textName: 'PORTA TRASEIRA LADO MOTORISTA' },
-                        { id: 'lateral_tras_esq', label: 'Lateral traseira esquerda', textName: 'LATERAL TRASEIRA LADO MOTORISTA' },
-                        { id: 'paralama_tras_esq', label: 'Para-lama traseiro esquerdo', textName: 'PARA-LAMA TRASEIRO LADO MOTORISTA' }
-                    ]},
-                    { group: 'LADO PASSAGEIRO (DIREITO)', pieces: [
-                        { id: 'porta_dian_dir', label: 'Porta dianteira direita', textName: 'PORTA DIANTEIRA LADO PASSAGEIRO' },
-                        { id: 'porta_tras_dir', label: 'Porta traseira direita', textName: 'PORTA TRASEIRA LADO PASSAGEIRO' },
-                        { id: 'lateral_tras_dir', label: 'Lateral traseira direita', textName: 'LATERAL TRASEIRA LADO PASSAGEIRO' },
-                        { id: 'paralama_tras_dir', label: 'Para-lama traseiro direito', textName: 'PARA-LAMA TRASEIRO LADO PASSAGEIRO' }
-                    ]},
-                    { group: 'PARTE TRASEIRA', pieces: [
-                        { id: 'parachoque_tras', label: 'Para-choque traseiro', textName: 'PARA-CHOQUE TRASEIRO' },
-                        { id: 'tampa_tras', label: 'Tampa traseira', textName: 'TAMPA TRASEIRA' }
-                    ]},
-                    { group: 'PARTE SUPERIOR', pieces: [
-                        { id: 'teto', label: 'Teto', textName: 'TETO' }
-                    ]}
-                ];
-            } else if (cat === 'MOTOS') {
-                return [
-                    { group: 'PARTE DIANTEIRA', pieces: [
-                        { id: 'paralama_dian', label: 'Paralama dianteiro', textName: 'PARALAMA DIANTEIRO' },
-                        { id: 'carenagem_dian', label: 'Carenagem dianteira', textName: 'CARENAGEM DIANTEIRA' },
-                        { id: 'mascara_farol', label: 'Máscara do farol', textName: 'MÁSCARA DO FAROL' }
-                    ]},
-                    { group: 'LADO ESQUERDO', pieces: [
-                        { id: 'carenagem_lat_esq', label: 'Carenagem lateral esquerda', textName: 'CARENAGEM LATERAL LADO ESQUERDO' },
-                        { id: 'tampa_lat_esq', label: 'Tampa lateral esquerda', textName: 'TAMPA LATERAL LADO ESQUERDO' }
-                    ]},
-                    { group: 'LADO DIREITO', pieces: [
-                        { id: 'carenagem_lat_dir', label: 'Carenagem lateral direita', textName: 'CARENAGEM LATERAL LADO DIREITO' },
-                        { id: 'tampa_lat_dir', label: 'Tampa lateral direita', textName: 'TAMPA LATERAL LADO DIREITO' }
-                    ]},
-                    { group: 'PARTE TRASEIRA', pieces: [
-                        { id: 'paralama_tras', label: 'Paralama traseiro', textName: 'PARALAMA TRASEIRO' },
-                        { id: 'rabeta', label: 'Rabeta', textName: 'RABETA' }
-                    ]},
-                    { group: 'PARTE SUPERIOR', pieces: [
-                        { id: 'tanque', label: 'Tanque de combustível', textName: 'TANQUE DE COMBUSTÍVEL' }
-                    ]}
-                ];
-            } else {
-                return [
-                    { group: 'PARTE DIANTEIRA', pieces: [
-                        { id: 'capo', label: 'Capô', textName: 'CAPÔ' },
-                        { id: 'parachoque_dian', label: 'Para-choque dianteiro', textName: 'PARA-CHOQUE DIANTEIRO' },
-                        { id: 'paralama_dian_esq', label: 'Para-lama dianteiro esquerdo', textName: 'PARA-LAMA DIANTEIRO LADO MOTORISTA' },
-                        { id: 'paralama_dian_dir', label: 'Para-lama dianteiro direito', textName: 'PARA-LAMA DIANTEIRO LADO PASSAGEIRO' }
-                    ]},
-                    { group: 'LADO MOTORISTA (ESQUERDO)', pieces: [
-                        { id: 'porta_dian_esq', label: 'Porta dianteira esquerda', textName: 'PORTA DIANTEIRA LADO MOTORISTA' },
-                        { id: 'lateral_cabine_esq', label: 'Lateral da cabine esquerda', textName: 'LATERAL DA CABINE LADO MOTORISTA' },
-                        { id: 'implemento_esq', label: 'Implemento lado esquerdo', textName: 'IMPLEMENTO LADO MOTORISTA' }
-                    ]},
-                    { group: 'LADO PASSAGEIRO (DIREITO)', pieces: [
-                        { id: 'porta_dian_dir', label: 'Porta dianteira direita', textName: 'PORTA DIANTEIRA LADO PASSAGEIRO' },
-                        { id: 'lateral_cabine_dir', label: 'Lateral da cabine direita', textName: 'LATERAL DA CABINE LADO PASSAGEIRO' },
-                        { id: 'implemento_dir', label: 'Implemento lado direito', textName: 'IMPLEMENTO LADO PASSAGEIRO' }
-                    ]},
-                    { group: 'PARTE TRASEIRA', pieces: [
-                        { id: 'parachoque_tras', label: 'Para-choque traseiro', textName: 'PARA-CHOQUE TRASEIRO' },
-                        { id: 'painel_tras', label: 'Painel traseiro', textName: 'PAINEL TRASEIRO' }
-                    ]},
-                    { group: 'PARTE SUPERIOR', pieces: [
-                        { id: 'teto_cabine', label: 'Teto da cabine', textName: 'TETO DA CABINE' }
-                    ]}
-                ];
-            }
-        }
-
-        function getLatariaStructure() {
-            return getLatariaStructureForCat(currentCategory);
-        }
-
-        function renderLataria(container) {
-            const groups = getLatariaStructure();
-            const avariasList = [
-                { id: 'AMASSADO', label: 'AMASSADO(A)' },
-                { id: 'ARRANHADO', label: 'ARRANHADO(A)' },
-                { id: 'QUEBRADO', label: 'QUEBRADO(A)' },
-                { id: 'TRINCADO', label: 'TRINCADO(A)' },
-                { id: 'PINTURA', label: 'PINTURA QUEIMADA' }
-            ];
-
-            const alertDiv = document.createElement('div');
-            alertDiv.id = 'latariaAlertBox';
-            alertDiv.className = 'alert-box hidden';
-            container.appendChild(alertDiv);
-
-            const card = document.createElement('div');
-            card.className = 'card';
-            let html = `<div class="card-title">🔧 LATARIA - ${currentCategory === 'CAMINHOES' ? 'CAMINHÕES' : currentCategory}</div>`;
-
-            groups.forEach(g => {
-                html += `<div style="margin-top:15px; margin-bottom:8px; font-weight:600; color:#B98AFF;">${g.group}</div>
-                    <div class="matrix-table-wrapper">
-                    <table class="matrix-table">
-                        <thead>
-                            <tr>
-                                <th style="text-align:left;">PEÇA</th>
-                                ${avariasList.map(a => `<th>${a.label}</th>`).join('')}
-                            </tr>
-                        </thead>
-                        <tbody>`;
-                g.pieces.forEach(p => {
-                    html += `<tr><td class="row-header">${p.label}</td>`;
-                    avariasList.forEach(a => {
-                        const key = `${p.id}_${a.id}`;
-                        const checked = state[currentCategory].LATARIA.avarias[key] ? 'checked' : '';
-                        html += `<td>
-                            <label class="checkbox-container" style="justify-content:center;">
-                                <input type="checkbox" ${checked} onchange="toggleLataria('${key}', this.checked)">
-                            </label>
-                        </td>`;
-                    });
-                    html += `</tr>`;
-                });
-                html += `</tbody></table></div>`;
-            });
-
-            card.innerHTML = html;
-            container.appendChild(card);
-            checkLatariaAlert();
-        }
-
-        function toggleLataria(key, val) {
-            state[currentCategory].LATARIA.avarias[key] = val;
-            checkLatariaAlert();
-            updateLatariaText();
-        }
-
-        function checkLatariaAlert() {
-            const avariasState = state[currentCategory].LATARIA.avarias;
-            let count = 0;
-
-            Object.keys(avariasState).forEach(k => {
-                if (avariasState[k]) {
-                    if (k.endsWith('_AMASSADO') || k.endsWith('_ARRANHADO') || k.endsWith('_QUEBRADO')) {
-                        count++;
-                    }
-                }
-            });
-
-            const alertBox = document.getElementById('latariaAlertBox');
-            const globalAlertBox = document.getElementById('globalLatariaAlertBox');
-
-            if (count >= 3) {
-                const currentPerc = state[currentCategory].LATARIA.percentual;
-                const alertHTML = `
-                    <div>⚠️ ATENÇÃO: ${count} AVARIAS ENTRE AMASSADOS, ARRANHÕES E ITENS QUEBRADOS. RECOMENDA-SE DEPRECIAR O VEÍCULO.</div>
-                    <div style="display:flex; align-items:center; gap:10px;">
-                        <span>PERCENTUAL DE INDENIZAÇÃO:</span>
-                        <select onchange="syncLatariaPercentual(this.value)">
-                            <option value="SEM DEPRECIAÇÃO" ${currentPerc === 'SEM DEPRECIAÇÃO' ? 'selected' : ''}>SEM DEPRECIAÇÃO</option>
-                            <option value="70%" ${currentPerc === '70%' ? 'selected' : ''}>70%</option>
-                            <option value="75%" ${currentPerc === '75%' ? 'selected' : ''}>75%</option>
-                            <option value="80%" ${currentPerc === '80%' ? 'selected' : ''}>80%</option>
-                            <option value="85%" ${currentPerc === '85%' ? 'selected' : ''}>85%</option>
-                            <option value="90%" ${currentPerc === '90%' ? 'selected' : ''}>90%</option>
-                            <option value="95%" ${currentPerc === '95%' ? 'selected' : ''}>95%</option>
-                        </select>
-                    </div>
-                `;
-
-                if (alertBox) {
-                    alertBox.className = 'alert-box';
-                    alertBox.innerHTML = alertHTML;
-                }
-
-                if (globalAlertBox) {
-                    globalAlertBox.className = 'alert-box';
-                    globalAlertBox.innerHTML = alertHTML;
-                }
-            } else {
-                if (alertBox) {
-                    alertBox.className = 'alert-box hidden';
-                    alertBox.innerHTML = '';
-                }
-                if (globalAlertBox) {
-                    globalAlertBox.className = 'alert-box hidden';
-                    globalAlertBox.innerHTML = '';
-                }
-            }
-        }
-
-        function syncLatariaPercentual(val) {
-            state[currentCategory].LATARIA.percentual = val;
-            state[currentCategory].DEPRECIAÇÃO.percentual = val;
-            updateLatariaText();
-            updateDepreciacaoText();
-        }
-
-        function getLatariaGroupTexts(cat) {
-            const avariasState = state[cat].LATARIA.avarias;
-            const groups = getLatariaStructureForCat(cat);
-            
-            const pieceMap = {};
-            groups.forEach(g => {
-                g.pieces.forEach(p => pieceMap[p.id] = p.textName);
-            });
-
-            const avariaTypes = [
-                { id: 'AMASSADO', title: 'AMASSADOS' },
-                { id: 'ARRANHADO', title: 'ARRANHÕES' },
-                { id: 'QUEBRADO', title: 'QUEBRADOS' },
-                { id: 'TRINCADO', title: 'TRINCADOS' },
-                { id: 'PINTURA', title: 'PINTURA QUEIMADA' }
-            ];
-
-            let avariaGroupTexts = [];
-
-            avariaTypes.forEach(type => {
-                let piecesForType = [];
-                groups.forEach(g => {
-                    g.pieces.forEach(p => {
-                        const key = `${p.id}_${type.id}`;
-                        if (avariasState[key]) {
-                            piecesForType.push(p.textName);
-                        }
-                    });
-                });
-
-                if (piecesForType.length > 0) {
-                    const formattedPieces = formatGrammaticalList(piecesForType);
-                    avariaGroupTexts.push(`${type.title} (${formattedPieces})`);
-                }
-            });
-
-            return avariaGroupTexts;
-        }
-
-        function updateLatariaText() {
-            const avariaGroupTexts = getLatariaGroupTexts(currentCategory);
-            if (avariaGroupTexts.length > 0) {
-                generatedTexts[currentCategory].LATARIA = `AVARIAS NA LATARIA: ${avariaGroupTexts.join('; ')}.\nLOCAIS AVARIADOS SEM COBERTURA EM CASO DE EVENTO.`;
-            } else {
-                generatedTexts[currentCategory].LATARIA = '';
-            }
-            updateGlobalOutput();
-        }
-
-        // LANTERNA
-        function renderLanterna(container) {
-            const card = document.createElement('div');
-            card.className = 'card';
-
-            const avarias = ['TRINCADO', 'RECUPERADO', 'QUEBRADO', 'ARRANHADO', 'AUSENTE'];
-            let colunas = [];
-
-            if (currentCategory === 'CARROS' || currentCategory === 'CAMINHOES') {
-                colunas = [
-                    { id: 'MOTORISTA', label: 'LANTERNA LADO MOTORISTA' },
-                    { id: 'PASSAGEIRO', label: 'LANTERNA LADO PASSAGEIRO' }
-                ];
-            } else {
-                colunas = [
-                    { id: 'TRASEIRA', label: 'LANTERNA TRASEIRA' },
-                    { id: 'SETA_ESQUERDO', label: 'SETA TRASEIRA LADO ESQUERDO' },
-                    { id: 'SETA_DIREITO', label: 'SETA TRASEIRA LADO DIREITO' }
-                ];
-            }
-
-            let html = `<div class="card-title">🔴 LANTERNA - ${currentCategory === 'CAMINHOES' ? 'CAMINHÕES' : currentCategory}</div>
-                <div class="matrix-table-wrapper">
-                <table class="matrix-table">
-                    <thead>
-                        <tr>
-                            <th>AVARIA</th>
-                            ${colunas.map(c => `<th>${c.label}</th>`).join('')}
-                        </tr>
-                    </thead>
-                    <tbody>`;
-
-            avarias.forEach(av => {
-                html += `<tr><td class="row-header">${av}</td>`;
-                colunas.forEach(col => {
-                    const key = `${av}_${col.id}`;
-                    const checked = state[currentCategory].LANTERNA[key] ? 'checked' : '';
-                    html += `<td>
-                        <label class="checkbox-container" style="justify-content:center;">
-                            <input type="checkbox" ${checked} onchange="toggleLanterna('${key}', this.checked)">
-                        </label>
-                    </td>`;
-                });
-                html += `</tr>`;
-            });
-
-            html += `</tbody></table></div>`;
-            card.innerHTML = html;
-            container.appendChild(card);
-        }
-
-        function toggleLanterna(key, val) {
-            state[currentCategory].LANTERNA[key] = val;
-            updateLanternaText();
-        }
-
-        function getLanternaOccurrences(cat) {
-            const lantState = state[cat].LANTERNA;
-            const activeKeys = Object.keys(lantState).filter(k => lantState[k]);
-            if (activeKeys.length === 0) return [];
-
-            let occurrences = [];
-            const avarias = ['TRINCADO', 'RECUPERADO', 'QUEBRADO', 'ARRANHADO', 'AUSENTE'];
-
-            if (cat === 'CARROS' || cat === 'CAMINHOES') {
-                avarias.forEach(av => {
-                    const hasMot = lantState[`${av}_MOTORISTA`];
-                    const hasPas = lantState[`${av}_PASSAGEIRO`];
-
-                    let itemsForAv = [];
-                    if (hasMot && hasPas) itemsForAv.push('LANTERNA EM AMBOS OS LADOS');
-                    else {
-                        if (hasMot) itemsForAv.push('LANTERNA LADO MOTORISTA');
-                        if (hasPas) itemsForAv.push('LANTERNA LADO PASSAGEIRO');
-                    }
-
-                    if (itemsForAv.length > 0) {
-                        occurrences.push(`${av} (${formatGrammaticalList(itemsForAv)})`);
-                    }
-                });
-            } else if (cat === 'MOTOS') {
-                avarias.forEach(av => {
-                    const hasTras = lantState[`${av}_TRASEIRA`];
-                    const hasSetaEsq = lantState[`${av}_SETA_ESQUERDO`];
-                    const hasSetaDir = lantState[`${av}_SETA_DIREITO`];
-
-                    let itemsForAv = [];
-                    if (hasTras) itemsForAv.push('LANTERNA TRASEIRA');
-
-                    if (hasSetaEsq && hasSetaDir) itemsForAv.push('SETAS TRASEIRAS EM AMBOS OS LADOS');
-                    else {
-                        if (hasSetaEsq) itemsForAv.push('SETA TRASEIRA LADO ESQUERDO');
-                        if (hasSetaDir) itemsForAv.push('SETA TRASEIRA LADO DIREITO');
-                    }
-
-                    if (itemsForAv.length > 0) {
-                        occurrences.push(`${av} (${formatGrammaticalList(itemsForAv)})`);
-                    }
-                });
-            }
-            return occurrences;
-        }
-
-        function updateLanternaText() {
-            const occurrences = getLanternaOccurrences(currentCategory);
-            if (occurrences.length > 0) {
-                generatedTexts[currentCategory].LANTERNA = `SEM DIREITO A PEQUENOS REPAROS (${occurrences.join('; ')}).\nLOCAIS AVARIADOS SEM COBERTURA EM CASO DE EVENTO.`;
-            } else {
-                generatedTexts[currentCategory].LANTERNA = '';
-            }
-            updateGlobalOutput();
-        }
-
-        // OUTROS
-        function renderOutros(container) {
-            const card = document.createElement('div');
-            card.className = 'card';
-
-            const oState = state[currentCategory].OUTROS;
-            const isCarros = (currentCategory === 'CARROS');
-
-            let html = `
-                <div class="card-title">📋 OUTROS - ${currentCategory === 'CAMINHOES' ? 'CAMINHÕES' : currentCategory}</div>
-                <div class="options-grid" style="margin-bottom: 20px;">
-                    <label class="checkbox-container">
-                        <input type="checkbox" ${oState.p1 ? 'checked' : ''} onchange="toggleOutros('p1', this.checked)">
-                        ${isCarros ? 'PEQUENAS AVARIAS RELATADAS EM FOTOS' : 'Pequenas avarias relatadas em fotos'}
-                    </label>
-                    <label class="checkbox-container">
-                        <input type="checkbox" ${oState.p2 ? 'checked' : ''} onchange="toggleOutros('p2', this.checked)">
-                        ${isCarros ? 'BANCO RASGADO RELATADO EM FOTOS' : 'Banco rasgado relatado em fotos'}
-                    </label>
-                    <label class="checkbox-container">
-                        <input type="checkbox" ${oState.p3 ? 'checked' : ''} onchange="toggleOutros('p3', this.checked)">
-                        ${isCarros ? 'PEQUENOS ARRANHÕES' : 'Pequenos arranhões'}
-                    </label>
-                    <label class="checkbox-container">
-                        <input type="checkbox" ${oState.p4 ? 'checked' : ''} onchange="toggleOutros('p4', this.checked)">
-                        ${isCarros ? 'PERMANECE COM AS MESMAS AVARIAS' : 'Permanece com as mesmas avarias'}
-                    </label>
-                </div>
-
-                <div class="options-grid" style="margin-bottom: 20px;">
-                    <label class="checkbox-container" style="border: 1px solid #B98AFF;">
-                        <input type="checkbox" ${oState.pneus ? 'checked' : ''} onchange="toggleOutros('pneus', this.checked)">
-                        ${isCarros ? 'PNEUS CARECAS' : '🛞 PNEUS CARECAS'}
-                    </label>
-                    <label class="checkbox-container" style="border: 1px solid #B98AFF;">
-                        <input type="checkbox" ${oState.plotado ? 'checked' : ''} onchange="toggleOutros('plotado', this.checked)">
-                        ${isCarros ? 'VEÍCULO PLOTADO' : '🎨 VEÍCULO PLOTADO'}
-                    </label>
-                    ${isCarros ? `
-                    <label class="checkbox-container" style="border: 1px solid #B98AFF;">
-                        <input type="checkbox" ${oState.rebaixado ? 'checked' : ''} onchange="toggleOutros('rebaixado', this.checked)">
-                        VEÍCULO REBAIXADO
-                    </label>
-                    ` : ''}
-                </div>
-
-                <div style="margin-top: 15px;">
-                    <div style="font-weight:600; margin-bottom:8px; color:#A6A4B2;">✍️ OUTRAS AVARIAS (TEXTO LIVRE):</div>
-                    <textarea placeholder="Digite aqui observações adicionais..." oninput="updateOutrosManual(this.value)">${oState.manualText || ''}</textarea>
-                </div>
+      }
+      return count;
+    }
+
+    function renderPartBox(partKey, partMeta, state) {
+      const selectedList = state.selections[partKey] || [];
+      const title = partMeta.uiLabel || partMeta.label;
+      return `
+        <div class="part-box ${selectedList.length > 0 ? 'has-selection' : ''}">
+          <div class="part-label">
+            <span>${title}</span>
+            ${partMeta.isLona ? '<span class="info-pill" style="color:var(--accent-lilac); border-color:var(--accent-lilac);">LONA</span>' : ''}
+          </div>
+          <div class="chips-group">
+            ${partMeta.options.map(opt => {
+              const isSel = selectedList.includes(opt);
+              return `<button type="button" class="chip-btn ${isSel ? 'selected' : ''}" onclick="togglePartDamage('${partKey}', '${opt}')">${opt}</button>`;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAlertBannerHTML(damageCount, manualDep) {
+      return `
+        <div id="tab-alert-banner" class="alert-banner ${damageCount >= 3 ? 'visible' : ''}" role="alert">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:2px;">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+            <line x1="12" y1="9" x2="12" y2="13"></line>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+          <div class="alert-banner-content">
+            <strong>ALERTA DE LATARIA: 3 OU MAIS AVARIAS IDENTIFICADAS (<span id="tab-damage-count">${damageCount}</span>)</strong>
+            <span>A soma de AMASSADO, ARRANHADO e QUEBRADO atingiu o limite de atenção para depreciação.</span>
+            <div class="alert-sync-row">
+              <label for="alert-dep-select">Percentual FIPE:</label>
+              <select id="alert-dep-select" onchange="handleManualDepChange(this.value)">
+                ${['SEM DEPRECIAÇÃO', '70%', '75%', '80%', '85%', '90%', '95%'].map(opt =>
+                  `<option value="${opt}" ${manualDep === opt ? 'selected' : ''}>${opt}</option>`
+                ).join('')}
+              </select>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderOutrosTab(category) {
+      const state = appState[category];
+      const quickOptions = [
+        'PEQUENAS AVARIAS RELATADAS EM FOTOS.',
+        'BANCO RASGADO RELATADO EM FOTOS.',
+        'PEQUENOS ARRANHÕES.',
+        'PERMANECE COM AS MESMAS AVARIAS.'
+      ];
+      const clauseOptions = [
+        'PNEUS CARECAS.',
+        'VEÍCULO PLOTADO.'
+      ];
+      if (category === 'CARROS') {
+        clauseOptions.push('VEÍCULO REBAIXADO.');
+      }
+
+      return `
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">OPÇÕES RÁPIDAS</div>
+            <span class="card-subtitle">Combinação gramatical automática</span>
+          </div>
+          <div class="chips-group">
+            ${quickOptions.map(opt => `
+              <button type="button" class="chip-btn ${state.quickPhrases.includes(opt) ? 'selected' : ''}" onclick="toggleQuickPhrase('${opt}')">
+                ${opt}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">CLÁUSULAS ADICIONAIS</div>
+          </div>
+          <div class="chips-group">
+            ${clauseOptions.map(cl => `
+              <button type="button" class="chip-btn ${state.clauses.includes(cl) ? 'selected' : ''}" onclick="toggleClause('${cl}')">
+                ${cl}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">OUTRAS AVARIAS (TEXTO LIVRE)</div>
+            <span class="card-subtitle">Convertido automaticamente para MAIÚSCULAS</span>
+          </div>
+          <textarea
+            placeholder="DIGITE OBSERVAÇÕES COMPLEMENTARES AQUI..."
+            oninput="handleFreeTextInput(this.value)"
+          >${state.freeText}</textarea>
+        </div>
+      `;
+    }
+
+    function renderDepreciacaoTab(category) {
+      const state = appState[category];
+      const damageCount = countBodyworkDamages(category);
+      return `
+        ${renderAlertBannerHTML(damageCount, state.manualDep)}
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">CONDIÇÕES OBRIGATÓRIAS DE DEPRECIAÇÃO</div>
+            <span class="card-subtitle">Prevalece sempre o menor percentual FIPE</span>
+          </div>
+          <div class="chips-group">
+            <button type="button" class="chip-btn ${state.depConditions.sinistro ? 'selected-warning' : ''}" onclick="toggleDepCondition('sinistro')">
+              RECUPERADO DE SINISTRO (70%)
+            </button>
+            <button type="button" class="chip-btn ${state.depConditions.leilao ? 'selected-warning' : ''}" onclick="toggleDepCondition('leilao')">
+              LEILÃO (70%)
+            </button>
+            <button type="button" class="chip-btn ${state.depConditions.chassi ? 'selected-warning' : ''}" onclick="toggleDepCondition('chassi')">
+              CHASSI REMARCADO (80%)
+            </button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">DEPRECIAÇÃO POR AVARIAS (SELEÇÃO MANUAL)</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+            <label for="tab-dep-select" style="font-size:0.85rem; font-weight:600;">Percentual de indenização FIPE:</label>
+            <select id="tab-dep-select" onchange="handleManualDepChange(this.value)">
+              ${['SEM DEPRECIAÇÃO', '70%', '75%', '80%', '85%', '90%', '95%'].map(opt =>
+                `<option value="${opt}" ${state.manualDep === opt ? 'selected' : ''}>${opt}</option>`
+              ).join('')}
+            </select>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderWorkspace() {
+      const cat = appState.activeCategory;
+      const state = appState[cat];
+      const container = document.getElementById('workspace-area');
+      const damageCount = countBodyworkDamages(cat);
+
+      let subtabs = [];
+      if (cat === 'CARROS') subtabs = CARROS_CONFIG.subtabs;
+      else if (cat === 'MOTOS') subtabs = MOTOS_CONFIG.subtabs;
+      else subtabs = CAMINHOES_CONFIG.subtabs;
+
+      let html = `
+        <div class="subtabs-wrapper" role="tablist">
+          ${subtabs.map(st => {
+            const badgeCount = countSubtabSelections(cat, st.id);
+            return `
+              <button type="button" class="subtab-btn ${state.activeSubtab === st.id ? 'active' : ''}" onclick="switchSubtab('${st.id}')">
+                ${st.label}
+                ${badgeCount > 0 ? `<span class="subtab-badge">${badgeCount}</span>` : ''}
+              </button>
             `;
-            card.innerHTML = html;
-            container.appendChild(card);
+          }).join('')}
+        </div>
+      `;
+
+      const activeSub = state.activeSubtab;
+
+      if (activeSub === 'OUTROS') {
+        html += renderOutrosTab(cat);
+      } else if (activeSub === 'DEPRECIACAO') {
+        html += renderDepreciacaoTab(cat);
+      } else if (cat === 'CARROS') {
+        if (activeSub === 'PAINEL') {
+          html += `
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">LUZES DE ANOMALIA NO PAINEL</div>
+              </div>
+              <div class="chips-group">
+                ${CARROS_CONFIG.panelLights.map(l => `
+                  <button type="button" class="chip-btn ${state.panelLights.includes(l) ? 'selected' : ''}" onclick="togglePanelLight('${l}')">${l}</button>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        } else if (activeSub === 'FRENTE') {
+          html += renderAlertBannerHTML(damageCount, state.manualDep);
+          html += `
+            <div class="card">
+              <div class="card-header"><div class="card-title">FARÓIS E MILHAS</div></div>
+              <div class="parts-grid">
+                ${['FAROL_MOT', 'FAROL_PAS', 'MILHA_MOT', 'MILHA_PAS'].map(k => renderPartBox(k, CARROS_CONFIG.parts[k], state)).join('')}
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header"><div class="card-title">GRADES</div></div>
+              <div class="parts-grid">
+                ${['GRADE_SUP', 'GRADE_INF'].map(k => renderPartBox(k, CARROS_CONFIG.parts[k], state)).join('')}
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header"><div class="card-title">PARABRISA E LATARIA DIANTEIRA</div></div>
+              <div class="parts-grid">
+                ${['PARABRISA', 'CAPO', 'PCHOQUE_DIANT'].map(k => renderPartBox(k, CARROS_CONFIG.parts[k], state)).join('')}
+              </div>
+            </div>
+          `;
+        } else if (activeSub === 'LAT_MOT') {
+          html += renderAlertBannerHTML(damageCount, state.manualDep);
+          html += `
+            <div class="card">
+              <div class="card-header"><div class="card-title">RETROVISOR — LADO MOTORISTA</div></div>
+              <div class="parts-grid">
+                ${['CAPA_RET_MOT', 'ESP_RET_MOT'].map(k => renderPartBox(k, CARROS_CONFIG.parts[k], state)).join('')}
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header"><div class="card-title">LATARIA — LADO MOTORISTA</div></div>
+              <div class="parts-grid">
+                ${['PLAMA_DIANT_MOT', 'PORTA_DIANT_MOT', 'PORTA_TRAS_MOT', 'PLAMA_TRAS_MOT', 'LAT_COMP_MOT'].map(k => renderPartBox(k, CARROS_CONFIG.parts[k], state)).join('')}
+              </div>
+            </div>
+          `;
+        } else if (activeSub === 'TRASEIRA') {
+          html += renderAlertBannerHTML(damageCount, state.manualDep);
+          html += `
+            <div class="card">
+              <div class="card-header"><div class="card-title">LANTERNAS E REFLEXIVOS</div></div>
+              <div class="parts-grid">
+                ${['LANT_MOT', 'LANT_PAS', 'REFL_MOT', 'REFL_PAS'].map(k => renderPartBox(k, CARROS_CONFIG.parts[k], state)).join('')}
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header"><div class="card-title">LATARIA TRASEIRA</div></div>
+              <div class="parts-grid">
+                ${['TAMPA_TRAS', 'PCHOQUE_TRAS'].map(k => renderPartBox(k, CARROS_CONFIG.parts[k], state)).join('')}
+              </div>
+            </div>
+          `;
+        } else if (activeSub === 'LAT_PAS') {
+          html += renderAlertBannerHTML(damageCount, state.manualDep);
+          html += `
+            <div class="card">
+              <div class="card-header"><div class="card-title">RETROVISOR — LADO PASSAGEIRO</div></div>
+              <div class="parts-grid">
+                ${['CAPA_RET_PAS', 'ESP_RET_PAS'].map(k => renderPartBox(k, CARROS_CONFIG.parts[k], state)).join('')}
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header"><div class="card-title">LATARIA — LADO PASSAGEIRO</div></div>
+              <div class="parts-grid">
+                ${['PLAMA_DIANT_PAS', 'PORTA_DIANT_PAS', 'PORTA_TRAS_PAS', 'PLAMA_TRAS_PAS', 'LAT_COMP_PAS'].map(k => renderPartBox(k, CARROS_CONFIG.parts[k], state)).join('')}
+              </div>
+            </div>
+          `;
+        } else if (activeSub === 'TETO') {
+          html += renderAlertBannerHTML(damageCount, state.manualDep);
+          html += `
+            <div class="card">
+              <div class="card-header"><div class="card-title">TETO (PARTICIPA DO AGRUPAMENTO GERAL DE LATARIA)</div></div>
+              <div class="parts-grid">
+                ${renderPartBox('TETO', CARROS_CONFIG.parts.TETO, state)}
+              </div>
+            </div>
+          `;
         }
-
-        function toggleOutros(key, val) {
-            state[currentCategory].OUTROS[key] = val;
-            updateOutrosText();
-        }
-
-        function updateOutrosManual(val) {
-            state[currentCategory].OUTROS.manualText = val;
-            updateOutrosText();
-        }
-
-        function updateOutrosText() {
-            const oState = state[currentCategory].OUTROS;
-            let parts = [];
-
-            if (oState.p1 && oState.p2) parts.push('PEQUENAS AVARIAS E BANCO RASGADO RELATADOS EM FOTOS.');
-            else if (oState.p1) parts.push('PEQUENAS AVARIAS RELATADAS EM FOTOS.');
-            else if (oState.p2) parts.push('BANCO RASGADO RELATADO EM FOTOS.');
-
-            if (oState.p3 && oState.p4) parts.push('VEÍCULO POSSUI PEQUENOS ARRANHÕES E PERMANECE COM AS MESMAS AVARIAS.');
-            else if (oState.p3) parts.push('VEÍCULO POSSUI PEQUENOS ARRANHÕES.');
-            else if (oState.p4) parts.push('VEÍCULO PERMANECE COM AS MESMAS AVARIAS.');
-
-            if (oState.manualText && oState.manualText.trim() !== '') {
-                parts.push(oState.manualText.trim().toUpperCase());
-            }
-
-            if (oState.pneus) {
-                parts.push("CONFORME FOTOS, FOI CONSTATADA IRREGULARIDADE NOS PNEUS COM DESGASTE ACIMA DO LIMITE LEGAL DE SEGURANÇA, CARACTERIZANDO CONDIÇÃO DE PNEU 'CARECA' OU EM ESTÁGIO AVANÇADO DE DESGASTE. DIANTE DO RISCO IMINENTE À SEGURANÇA VIÁRIA, RECOMENDA-SE A SUBSTITUIÇÃO NO PRAZO DE 3 (TRÊS) DIAS ÚTEIS. EVENTUAIS DANOS, COLISÕES OU ACIDENTES RELACIONADOS A ESSA CONDIÇÃO RESULTARÃO NA NEGATIVA DOS BENEFÍCIOS PREVISTOS NO REGULAMENTO DA CARSAVE.");
-            }
-
-            if (oState.plotado) {
-                parts.push("DEVIDO À PRESENÇA DA PELÍCULA, NÃO FOI POSSÍVEL AVALIAR A PINTURA QUANTO À SUA CONSERVAÇÃO, INTEGRIDADE E ORIGINALIDADE, BEM COMO IDENTIFICAR EVENTUAIS AVARIAS OU REPAROS DE FUNILARIA.");
-            }
-
-            if (currentCategory === 'CARROS' && oState.rebaixado) {
-                parts.push("VEÍCULO REBAIXADO (SUSPENSÃO FIXA, DE ROSCA, A AR OU COM CORTE DE ELOS): ASSOCIADO CIENTE DE QUE, EM CASO DE NECESSIDADE DE REBOQUE PELA ASSISTÊNCIA 24 HORAS, O PRESTADOR DE SERVIÇO PODERÁ RECUSAR O ATENDIMENTO OU APRESENTAR PRAZO DE ESPERA SUPERIOR AO HABITUAL, DEVIDO ÀS CARACTERÍSTICAS DO VEÍCULO. EVENTUAIS DANOS DECORRENTES DO TRANSPORTE, BEM COMO NEGATIVAS, ATRASOS OU OUTRAS CONSEQUÊNCIAS RELACIONADAS ÀS CONDIÇÕES DA SUSPENSÃO, NÃO SERÃO DE RESPONSABILIDADE DA ASSOCIAÇÃO.");
-            }
-
-            generatedTexts[currentCategory].OUTROS = parts.join('\n');
-            updateGlobalOutput();
-        }
-
-        // DEPRECIAÇÃO
-        function renderDepreciacao(container) {
-            const card = document.createElement('div');
-            card.className = 'card';
-
-            const dState = state[currentCategory].DEPRECIAÇÃO;
-
-            let html = `
-                <div class="card-title">💰 DEPRECIAÇÃO - ${currentCategory === 'CAMINHOES' ? 'CAMINHÕES' : currentCategory}</div>
-                <div class="options-grid" style="margin-bottom: 20px;">
-                    <label class="checkbox-container">
-                        <input type="checkbox" ${dState.sinistro ? 'checked' : ''} onchange="toggleDepreciacao('sinistro', this.checked)">
-                        RECUPERADO DE SINISTRO (70%)
-                    </label>
-                    <label class="checkbox-container">
-                        <input type="checkbox" ${dState.leilao ? 'checked' : ''} onchange="toggleDepreciacao('leilao', this.checked)">
-                        LEILÃO (70%)
-                    </label>
-                    <label class="checkbox-container">
-                        <input type="checkbox" ${dState.chassi ? 'checked' : ''} onchange="toggleDepreciacao('chassi', this.checked)">
-                        CHASSI REMARCADO (80%)
-                    </label>
+      } else if (cat === 'MOTOS') {
+        html += renderAlertBannerHTML(damageCount, state.manualDep);
+        html += `
+          <div class="card">
+            <div class="card-header"><div class="card-title">LUZES DO PAINEL</div></div>
+            <div class="chips-group">
+              ${MOTOS_CONFIG.panelLights.map(l => `
+                <button type="button" class="chip-btn ${state.panelLights.includes(l) ? 'selected' : ''}" onclick="togglePanelLight('${l}')">${l}</button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+        const sections = ['FARÓIS E SETAS DIANTEIRAS', 'RETROVISORES', 'LANTERNA E SETAS TRASEIRAS', 'CARENAGEM E LATARIA'];
+        sections.forEach(sec => {
+          const keys = Object.keys(MOTOS_CONFIG.parts).filter(k => MOTOS_CONFIG.parts[k].section === sec);
+          html += `
+            <div class="card">
+              <div class="card-header"><div class="card-title">${sec}</div></div>
+              <div class="parts-grid">
+                ${keys.map(k => renderPartBox(k, MOTOS_CONFIG.parts[k], state)).join('')}
+              </div>
+            </div>
+          `;
+        });
+      } else if (cat === 'CAMINHOES') {
+        html += renderAlertBannerHTML(damageCount, state.manualDep);
+        if (activeSub === 'CABINE') {
+          html += `
+            <div class="card">
+              <div class="card-header"><div class="card-title">LUZES DO PAINEL</div></div>
+              <div class="chips-group">
+                ${CAMINHOES_CONFIG.panelLights.map(l => `
+                  <button type="button" class="chip-btn ${state.panelLights.includes(l) ? 'selected' : ''}" onclick="togglePanelLight('${l}')">${l}</button>
+                `).join('')}
+              </div>
+            </div>
+          `;
+          const regions = [
+            'ILUMINAÇÃO E VIDROS',
+            'PARTE DIANTEIRA',
+            'LATERAL MOTORISTA',
+            'LATERAL PASSAGEIRO',
+            'PARTE TRASEIRA DA CABINE',
+            'PARTE SUPERIOR DA CABINE'
+          ];
+          regions.forEach(reg => {
+            const keys = Object.keys(CAMINHOES_CONFIG.cabineParts).filter(k => CAMINHOES_CONFIG.cabineParts[k].region === reg);
+            html += `
+              <div class="card">
+                <div class="card-header"><div class="card-title">CABINE — ${reg}</div></div>
+                <div class="parts-grid">
+                  ${keys.map(k => renderPartBox(k, CAMINHOES_CONFIG.cabineParts[k], state)).join('')}
                 </div>
-
-                <div style="display:flex; align-items:center; gap:15px; margin-top:15px;">
-                    <span style="font-weight:600; color:#A6A4B2;">PERCENTUAL DE INDENIZAÇÃO:</span>
-                    <select style="max-width:250px;" onchange="syncDepreciacaoPercentual(this.value)">
-                        <option value="SEM DEPRECIAÇÃO" ${dState.percentual === 'SEM DEPRECIAÇÃO' ? 'selected' : ''}>SEM DEPRECIAÇÃO</option>
-                        <option value="70%" ${dState.percentual === '70%' ? 'selected' : ''}>70%</option>
-                        <option value="75%" ${dState.percentual === '75%' ? 'selected' : ''}>75%</option>
-                        <option value="80%" ${dState.percentual === '80%' ? 'selected' : ''}>80%</option>
-                        <option value="85%" ${dState.percentual === '85%' ? 'selected' : ''}>85%</option>
-                        <option value="90%" ${dState.percentual === '90%' ? 'selected' : ''}>90%</option>
-                        <option value="95%" ${dState.percentual === '95%' ? 'selected' : ''}>95%</option>
-                    </select>
-                </div>
+              </div>
             `;
-            card.innerHTML = html;
-            container.appendChild(card);
+          });
+        } else if (CAMINHOES_CONFIG.implementos[activeSub]) {
+          const implDef = CAMINHOES_CONFIG.implementos[activeSub];
+          html += `
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">IMPLEMENTO: ${implDef.title}</div>
+                <span class="card-subtitle">Peças aprovadas e seleção inteligente de avarias</span>
+              </div>
+              <div class="parts-grid">
+                ${Object.entries(implDef.parts).map(([k, meta]) => renderPartBox(k, meta, state)).join('')}
+              </div>
+            </div>
+          `;
         }
+      }
 
-        function toggleDepreciacao(key, val) {
-            const dState = state[currentCategory].DEPRECIAÇÃO;
-            dState[key] = val;
+      container.innerHTML = html;
+    }
 
-            if (val) {
-                if (!dState.order.includes(key)) dState.order.push(key);
-            } else {
-                dState.order = dState.order.filter(k => k !== key);
-            }
+    // 10. Ações de Copiar, Limpar e Modais
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2600);
+    }
 
-            updateDepreciacaoText();
+    function copyGeneratedText() {
+      const outputEl = document.getElementById('generated-output');
+      const textToCopy = outputEl.textContent;
+
+      const tempArea = document.createElement('textarea');
+      tempArea.value = textToCopy;
+      tempArea.style.position = 'fixed';
+      tempArea.style.left = '-9999px';
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Texto copiado com sucesso!');
+      } catch (err) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(textToCopy).then(() => {
+            showToast('Texto copiado com sucesso!');
+          });
         }
+      }
+      document.body.removeChild(tempArea);
+    }
 
-        function syncDepreciacaoPercentual(val) {
-            state[currentCategory].DEPRECIAÇÃO.percentual = val;
-            state[currentCategory].LATARIA.percentual = val;
-            updateDepreciacaoText();
-        }
+    function toggleModal(modalId, open) {
+      const el = document.getElementById(modalId);
+      if (el) el.classList.toggle('open', open);
+    }
 
-        function updateDepreciacaoText() {
-            const dState = state[currentCategory].DEPRECIAÇÃO;
-            const hasSinistro = dState.sinistro;
-            const hasLeilao = dState.leilao;
-            const hasChassi = dState.chassi;
-            const percSelect = dState.percentual;
+    function openClearModal() {
+      const cat = appState.activeCategory;
+      document.getElementById('clear-category-name').textContent = cat === 'CAMINHOES' ? 'CAMINHÕES' : cat;
+      toggleModal('clear-modal', true);
+    }
 
-            let resultText = '';
-            const count = (hasSinistro ? 1 : 0) + (hasLeilao ? 1 : 0) + (hasChassi ? 1 : 0);
+    function confirmClearCategory() {
+      const cat = appState.activeCategory;
+      const defaultSub = cat === 'CARROS' ? 'PAINEL' : (cat === 'MOTOS' ? 'GERAL' : 'CABINE');
+      appState[cat] = createEmptyCategoryState(defaultSub);
+      toggleModal('clear-modal', false);
+      renderWorkspace();
+      updateGeneratedOutput();
+      showToast('Campos limpos com sucesso!');
+    }
 
-            if (count > 0) {
-                let autoPerc = 100;
-                if (hasSinistro || hasLeilao) autoPerc = 70;
-                else if (hasChassi) autoPerc = 80;
-
-                let finalPercNum = autoPerc;
-                if (percSelect !== 'SEM DEPRECIAÇÃO') {
-                    const selNum = parseInt(percSelect.replace('%', ''));
-                    if (selNum < autoPerc) finalPercNum = selNum;
-                }
-                const finalPercStr = `${finalPercNum}%`;
-
-                if (hasLeilao && hasChassi && hasSinistro) {
-                    resultText = `VEÍCULO DE LEILÃO, CHASSI REMARCADO E RECUPERADO DE SINISTRO: EM CASO DE INDENIZAÇÃO, SERÁ PAGO ${finalPercStr} DA TABELA FIPE.`;
-                } else if (hasChassi && hasSinistro && !hasLeilao) {
-                    resultText = `CHASSI REMARCADO E VEÍCULO RECUPERADO DE SINISTRO: EM CASO DE INDENIZAÇÃO, SERÁ PAGO ${finalPercStr} DA TABELA FIPE.`;
-                } else if (hasChassi && hasLeilao && !hasSinistro) {
-                    resultText = `CHASSI REMARCADO E VEÍCULO DE LEILÃO: EM CASO DE INDENIZAÇÃO, SERÁ PAGO ${finalPercStr} DA TABELA FIPE.`;
-                } else if (hasLeilao && hasSinistro && !hasChassi) {
-                    resultText = `VEÍCULO DE LEILÃO E RECUPERADO DE SINISTRO: EM CASO DE INDENIZAÇÃO, SERÁ PAGO ${finalPercStr} DA TABELA FIPE.`;
-                } else {
-                    if (hasSinistro) {
-                        resultText = `VEÍCULO RECUPERADO DE SINISTRO: EM CASO DE INDENIZAÇÃO, SERÁ PAGO ${finalPercStr} DA TABELA FIPE.`;
-                    } else if (hasLeilao) {
-                        resultText = `VEÍCULO DE LEILÃO: EM CASO DE INDENIZAÇÃO, SERÁ PAGO ${finalPercStr} DA TABELA FIPE.`;
-                    } else if (hasChassi) {
-                        resultText = `CHASSI REMARCADO: EM CASO DE INDENIZAÇÃO, SERÁ PAGO ${finalPercStr} DA TABELA FIPE.`;
-                    }
-                }
-            } else {
-                if (percSelect !== 'SEM DEPRECIAÇÃO') {
-                    resultText = `DEVIDO ÀS AVARIAS, EM CASO DE INDENIZAÇÃO SERÁ PAGO ${percSelect} DA TABELA FIPE.`;
-                }
-            }
-
-            generatedTexts[currentCategory].DEPRECIAÇÃO = resultText;
-            updateGlobalOutput();
-        }
-
-        // CONSOLIDAÇÃO GLOBAL INTELIGENTE E AGRUPADA POR CATEGORIA
-        function updateGlobalOutput() {
-            let allLines = [];
-            const noCoveragePhrase = 'LOCAIS AVARIADOS SEM COBERTURA EM CASO DE EVENTO.';
-            let hasNoCoveragePhrase = false;
-
-            ['CARROS', 'MOTOS', 'CAMINHOES'].forEach(cat => {
-                // 1. LUZES
-                const luzesTxt = generatedTexts[cat].LUZES;
-                if (luzesTxt && luzesTxt.trim() !== '') {
-                    allLines.push(luzesTxt.trim());
-                }
-
-                // 2. AGRUPAMENTO DE COMPONENTES SEM PEQUENOS REPAROS (FARÓIS, RETROVISORES, LANTERNAS)
-                const faroisOcc = getFaroisOccurrences(cat);
-                const retroOcc = getRetrovisoresOccurrences(cat);
-                const lanternaOcc = getLanternaOccurrences(cat);
-
-                const allSmallRepairsOcc = [...faroisOcc, ...retroOcc, ...lanternaOcc];
-                if (allSmallRepairsOcc.length > 0) {
-                    allLines.push(`SEM DIREITO A PEQUENOS REPAROS: ${allSmallRepairsOcc.join('; ')}.`);
-                    hasNoCoveragePhrase = true;
-                }
-
-                // 3. LATARIA (AGRUPADA POR TIPO DE AVARIA E ORDENADA POR PEÇAS/LADOS)
-                const latariaGroups = getLatariaGroupTexts(cat);
-                if (latariaGroups.length > 0) {
-                    allLines.push(`AVARIAS NA LATARIA: ${latariaGroups.join('; ')}.`);
-                    hasNoCoveragePhrase = true;
-                }
-
-                // 4. OUTROS
-                const outrosTxt = generatedTexts[cat].OUTROS;
-                if (outrosTxt && outrosTxt.trim() !== '') {
-                    outrosTxt.trim().split('\n').forEach(l => {
-                        let cleanLine = l.trim();
-                        if (cleanLine !== '') allLines.push(cleanLine);
-                    });
-                }
-
-                // 5. DEPRECIAÇÃO
-                const deprecTxt = generatedTexts[cat].DEPRECIAÇÃO;
-                if (deprecTxt && deprecTxt.trim() !== '') {
-                    if (deprecTxt.includes('DEVIDO ÀS AVARIAS')) {
-                        hasNoCoveragePhrase = true;
-                    }
-                    allLines.push(deprecTxt.trim());
-                }
-            });
-
-            const textarea = document.getElementById('globalOutput');
-            if (allLines.length === 0 && !hasNoCoveragePhrase) {
-                textarea.value = '';
-                return;
-            }
-
-            // Garante a exibição única da frase de ausência de cobertura no final
-            if (hasNoCoveragePhrase) {
-                allLines.push(noCoveragePhrase);
-            }
-
-            textarea.value = `LIBERADO COM OBS.:\n${allLines.join('\n')}`;
-        }
-
-        function copyToClipboard() {
-            const textarea = document.getElementById('globalOutput');
-            if (!textarea.value || textarea.value.trim() === '') return;
-
-            textarea.select();
-            document.execCommand('copy');
-            
-            const toast = document.getElementById('toast');
-            toast.classList.add('show');
-            setTimeout(() => toast.classList.remove('show'), 2500);
-        }
-
-        function clearGlobalText() {
-            if (confirm("Deseja realmente limpar todo o conteúdo gerado?")) {
-                ['CARROS', 'MOTOS', 'CAMINHOES'].forEach(cat => {
-                    state[cat] = createCategoryState(cat);
-                    Object.keys(generatedTexts[cat]).forEach(sub => {
-                        generatedTexts[cat][sub] = '';
-                    });
-                });
-                document.getElementById('globalOutput').value = '';
-                renderSubTab();
-            }
-        }
-
-        function openRulesModal() {
-            document.getElementById('rulesModal').classList.add('active');
-        }
-
-        function closeRulesModal() {
-            document.getElementById('rulesModal').classList.remove('active');
-        }
-
-        function closeRulesModalOutside(e) {
-            if (e.target.id === 'rulesModal') {
-                closeRulesModal();
-            }
-        }
-    </script>
+    // Inicialização
+    window.addEventListener('DOMContentLoaded', () => {
+      renderWorkspace();
+      updateGeneratedOutput();
+    });
+  </script>
 </body>
 </html>
